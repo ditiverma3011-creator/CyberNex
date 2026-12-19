@@ -35,7 +35,7 @@ try:
     from apig_wsgi import make_lambda_handler
 except ImportError:
     make_lambda_handler = None
-from flask import Flask, jsonify, make_response, render_template_string, request
+from flask import Flask, jsonify, make_response, render_template_string, request, send_file
 from flask_cors import CORS
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from werkzeug.exceptions import HTTPException
@@ -328,7 +328,9 @@ allowed_origins = [
         "http://localhost:3000,"
         "http://127.0.0.1:3000,"
         "http://localhost:5173,"
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173,"
+        "http://localhost:5000,"
+        "http://127.0.0.1:5000"
     ).split(",")
     if origin.strip()
 ]
@@ -2271,6 +2273,11 @@ def auth_logout():
     return resp
 
 
+@app.route("/api/auth/admin-status", methods=["GET"])
+def auth_admin_status():
+    return jsonify({"success": True, "admin_exists": _count_admins() > 0})
+
+
 @app.route("/api/auth/me", methods=["GET"])
 def auth_me():
     user = get_current_user()
@@ -2971,8 +2978,11 @@ def health_check():
     )
 
 
-@app.route("/", methods=["GET"])
-def home():
+FRONTEND_FILE = BASE_DIR / "NexShield_completefrontend.html"
+
+
+@app.route("/api", methods=["GET"])
+def api_info():
     return jsonify(
         {
             "project": "NexShield",
@@ -3033,6 +3043,14 @@ def home():
             ],
         }
     )
+
+
+@app.route("/", methods=["GET"])
+@app.route("/app", methods=["GET"])
+def home():
+    if FRONTEND_FILE.is_file():
+        return send_file(str(FRONTEND_FILE), mimetype="text/html")
+    return api_info()
 
 
 # ==================================================
@@ -3161,4 +3179,6 @@ if __name__ == "__main__":
         sys.exit(0)
 
     debug_mode = os.getenv("FLASK_DEBUG", "false").lower() == "true"
-    app.run(host="127.0.0.1", port=5000, debug=debug_mode)
+    host = os.getenv("HOST", "127.0.0.1")
+    port = int(os.getenv("PORT", "5000"))
+    app.run(host=host, port=port, debug=debug_mode)
