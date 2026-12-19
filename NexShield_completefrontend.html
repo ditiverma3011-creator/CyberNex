@@ -1,0 +1,3498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexShield — Detect. Explain. Protect.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ================================================================ */
+    :root {
+      --bg-base: #030817;
+      --bg-elevated: #071022;
+      --bg-card: #0B1425;
+      --bg-card-hover: #0F1A30;
+      --bg-input: #060D1C;
+      --emerald: #10C995;
+      --cyan: #45E6D0;
+      --gradient-brand: linear-gradient(135deg, #10C995 0%, #45E6D0 100%);
+      --gradient-glow: radial-gradient(circle at 50% 0%, rgba(16, 201, 149, 0.16), transparent 60%);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(16, 201, 149, 0.35);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --success: #10C995;
+      --success-soft: rgba(16, 201, 149, 0.14);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-card: 0 18px 45px rgba(2, 6, 23, 0.55);
+      --shadow-glow: 0 0 32px rgba(16, 201, 149, 0.22);
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 201, 149, 0.12), transparent),
+        radial-gradient(ellipse 50% 35% at 90% 15%, rgba(69, 230, 208, 0.08), transparent),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ================================================================
+       2. BUTTONS, BADGES & COMMON UI PRIMITIVES
+       ================================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #031214;
+      box-shadow: 0 8px 24px rgba(16, 201, 149, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 201, 149, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(11, 20, 37, 0.85);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--emerald);
+      background: rgba(16, 201, 149, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.24);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .card {
+      background: rgba(11, 20, 37, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+      transition: border-color var(--transition), transform var(--transition), background var(--transition);
+    }
+
+    .card-interactive:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+    }
+
+    .badge-emerald {
+      background: var(--success-soft);
+      color: var(--cyan);
+      border-color: rgba(16, 201, 149, 0.3);
+    }
+
+    .badge-high {
+      background: var(--danger-soft);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-medium {
+      background: var(--warning-soft);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-low {
+      background: var(--success-soft);
+      color: #6EE7B7;
+      border-color: rgba(16, 201, 149, 0.35);
+    }
+
+    .badge-info {
+      background: var(--info-soft);
+      color: #7DD3FC;
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .badge-demo {
+      background: rgba(245, 158, 11, 0.12);
+      color: #FDE68A;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .demo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #FDE68A;
+      font-size: 0.84rem;
+      margin-bottom: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input, textarea.input, select.input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 201, 149, 0.16);
+    }
+
+    textarea.input {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .input {
+      padding-right: 44px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+    }
+
+    .password-toggle:hover {
+      color: var(--cyan);
+    }
+
+    .form-error {
+      color: #FCA5A5;
+      font-size: 0.83rem;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* ================================================================
+       3. LANDING NAVBAR, HERO, STATS, FEATURES, HOW IT WORKS, PRIVACY, FOOTER
+       ================================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(3, 8, 23, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 201, 149, 0.2), rgba(69, 230, 208, 0.14));
+      border: 1px solid rgba(16, 201, 149, 0.45);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(16, 201, 149, 0.2);
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 24px 22px;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 16, 34, 0.96);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .hero {
+      padding: 76px 0 64px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 201, 149, 0.1);
+      border: 1px solid rgba(16, 201, 149, 0.3);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      font-weight: 800;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 0 30px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Animated Cybersecurity Shield Stage */
+    .shield-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background: radial-gradient(circle at center, rgba(16, 201, 149, 0.12), rgba(11, 20, 37, 0.65) 70%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(69, 230, 208, 0.25);
+    }
+
+    .ring-1 {
+      width: 78%;
+      height: 78%;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .ring-2 {
+      width: 58%;
+      height: 58%;
+      border-style: solid;
+      border-color: rgba(16, 201, 149, 0.22) transparent rgba(69, 230, 208, 0.28) transparent;
+      animation: spinReverse 14s linear infinite;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 18px var(--emerald);
+      animation: scanSweep 3.6s ease-in-out infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes scanSweep {
+      0%, 100% { top: 20%; opacity: 0.2; }
+      50% { top: 78%; opacity: 0.95; }
+    }
+
+    .shield-core {
+      position: relative;
+      z-index: 2;
+      width: 148px;
+      height: 168px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 0 28px rgba(16, 201, 149, 0.35));
+    }
+
+    .floating-chip {
+      position: absolute;
+      z-index: 3;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(7, 16, 34, 0.92);
+      border: 1px solid rgba(16, 201, 149, 0.3);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+
+    .chip-1 { top: 14%; left: 7%; }
+    .chip-2 { bottom: 16%; right: 7%; animation-delay: 1.5s; }
+    .chip-3 { top: 18%; right: 8%; animation-delay: 0.8s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      margin: 12px 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-value {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 10px 0 6px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(16, 201, 149, 0.16), rgba(69, 230, 208, 0.08));
+      border: 1px solid rgba(16, 201, 149, 0.3);
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .step-card {
+      position: relative;
+      text-align: left;
+    }
+
+    .step-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .privacy-box {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(11, 20, 37, 0.95), rgba(6, 15, 32, 0.92));
+      border: 1px solid rgba(16, 201, 149, 0.25);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+      background: rgba(3, 8, 23, 0.9);
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .footer h4 {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer a:hover {
+      color: var(--cyan);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================================================================
+       4. AUTHENTICATION SCREENS
+       ================================================================ */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-card-hover);
+      color: var(--cyan);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* ================================================================
+       5. WORKSPACE SHELL (USER & ADMIN SEPARATE LAYOUTS)
+       ================================================================ */
+    .workspace-shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: rgba(7, 16, 34, 0.96);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 22px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all var(--transition);
+    }
+
+    .sidebar-item:hover {
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text-primary);
+    }
+
+    .sidebar-item.active {
+      background: rgba(16, 201, 149, 0.12);
+      border-color: rgba(16, 201, 149, 0.32);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .workspace-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 68px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(3, 8, 23, 0.82);
+      backdrop-filter: blur(12px);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .workspace-content {
+      padding: 26px 28px 48px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .sidebar-mobile-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      cursor: pointer;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      cursor: pointer;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .pill-tab.active, .pill-tab:hover {
+      border-color: var(--emerald);
+      color: var(--cyan);
+      background: rgba(16, 201, 149, 0.1);
+    }
+
+    /* Tool Workbench & Result Panel */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .risk-meter-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .risk-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s ease;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(69, 230, 208, 0.25);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spinSlow 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    tbody tr:hover {
+      background: rgba(148, 163, 184, 0.04);
+    }
+
+    /* Chat Assistant */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 8px 4px;
+    }
+
+    .chat-bubble {
+      max-width: 82%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .chat-user {
+      align-self: flex-end;
+      background: rgba(16, 201, 149, 0.16);
+      border: 1px solid rgba(16, 201, 149, 0.35);
+    }
+
+    .chat-bot {
+      align-self: flex-start;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .chart-box {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed rgba(69, 230, 208, 0.38);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: center;
+      background: rgba(6, 13, 28, 0.7);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .dropzone:hover {
+      border-color: var(--emerald);
+      background: rgba(16, 201, 149, 0.06);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #0E1930;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.87rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp 0.25s ease;
+    }
+
+    .toast.error { border-color: rgba(239, 68, 68, 0.55); }
+    .toast.warning { border-color: rgba(245, 158, 11, 0.55); }
+
+    @keyframes slideUp {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ================================================================
+       6. RESPONSIVE BREAKPOINTS
+       ================================================================ */
+    .responsive-2col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .privacy-box, .workbench-grid, .charts-grid, .responsive-2col {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid, .features-grid, .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .workspace-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        width: 264px;
+        z-index: 80;
+        transition: left var(--transition);
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .sidebar-mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .stats-grid, .features-grid, .steps-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .workspace-content, .topbar {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Reusable Preview Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="card modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <h3 id="modalTitle" style="margin:0;font-size:1.15rem;">Details</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VIEW 1: LANDING PAGE
+       ================================================================ -->
+  <div id="view-landing" class="view">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <div class="brand" onclick="scrollToTop()">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4" stroke="#45E6D0"/>
+            </svg>
+          </div>
+          <div>
+            NexShield
+            <span class="brand-tag">Detect. Explain. Protect.</span>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#hero">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn btn-ghost" onclick="navigate('auth-login')">Sign In</button>
+          <button class="btn btn-primary" onclick="navigate('auth-register')">Get Started</button>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <a href="#hero" onclick="closeMobileNav()">Home</a>
+        <a href="#features" onclick="closeMobileNav()">Features</a>
+        <a href="#how-it-works" onclick="closeMobileNav()">How It Works</a>
+        <a href="#about" onclick="closeMobileNav()">About</a>
+        <div style="display:flex;gap:10px;padding-top:8px;">
+          <button class="btn btn-secondary" style="flex:1" onclick="closeMobileNav();navigate('auth-login')">Sign In</button>
+          <button class="btn btn-primary" style="flex:1" onclick="closeMobileNav();navigate('auth-register')">Get Started</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-pill">
+              <span class="pulse-dot"></span>
+              Unified Threat Analysis Platform &bull; Frontend Demo Preview
+            </div>
+            <h1>Stop Scams <span class="gradient-text">Before They Stop You</span></h1>
+            <p class="lead">
+              NexShield helps you identify suspicious messages, phishing links, fraudulent emails and digital threats with intelligent cybersecurity analysis.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" onclick="navigate('auth-login')">Start Scanning</button>
+              <button class="btn btn-secondary" onclick="enterGuestDemo('user-tools')">Quick Scan — No Account</button>
+              <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+            </div>
+            <div class="hero-meta">
+              <span>&#9679; 33+ Structured Threat Tools</span>
+              <span>&#9679; Explainable Risk Indicators</span>
+              <span>&#9679; Standalone Frontend Preview</span>
+            </div>
+          </div>
+
+          <!-- Custom Cybersecurity Shield Illustration -->
+          <div class="shield-stage" aria-hidden="true">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="scan-beam"></div>
+
+            <div class="floating-chip chip-1">
+              <span style="color:var(--emerald)">&#9679;</span> Phishing URL Check
+            </div>
+            <div class="floating-chip chip-3">
+              <span style="color:var(--cyan)">&#9679;</span> Explainable Risk
+            </div>
+            <div class="floating-chip chip-2">
+              <span style="color:var(--warning)">&#9679;</span> Scam &amp; UPI Guard
+            </div>
+
+            <div class="shield-core">
+              <svg width="144" height="164" viewBox="0 0 120 140" fill="none">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="15" y1="10" x2="105" y2="128" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#10C995"/>
+                    <stop offset="100%" stop-color="#45E6D0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M60 8L14 26V64C14 96 34 119 60 132C86 119 106 96 106 64V26L60 8Z" fill="rgba(11,20,37,0.9)" stroke="url(#shieldGrad)" stroke-width="3"/>
+                <path d="M60 22L26 35V63C26 88 41 106 60 116C79 106 94 88 94 63V35L60 22Z" fill="rgba(16,201,149,0.08)" stroke="rgba(69,230,208,0.35)" stroke-width="1.4"/>
+                <path d="M44 68L55 79L78 54" stroke="url(#shieldGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Illustrative Statistics / Platform Highlights -->
+      <section class="section" style="padding-top:16px;">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <span class="badge badge-demo">Illustrative Platform Scope</span>
+              <div class="stat-value gradient-text">34 Tools</div>
+              <div style="font-weight:600;margin-bottom:4px;">Dedicated Threat Workflows</div>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Covers SMS, WhatsApp, UPI, phishing links, fake jobs, student scams, and domain lookalikes.</p>
+            </div>
+            <div class="card stat-card">
+              <span class="badge badge-demo">Demo Risk Scale</span>
+              <div class="stat-value gradient-text">LOW / MED / HIGH</div>
+              <div style="font-weight:600;margin-bottom:4px;">Transparent Risk Explanation</div>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Every demo result highlights suspicious indicators, safety steps, and clear non-guarantee notices.</p>
+            </div>
+            <div class="card stat-card">
+              <span class="badge badge-demo">Frontend Preview Mode</span>
+              <div class="stat-value gradient-text">Client-Side</div>
+              <div style="font-weight:600;margin-bottom:4px;">Zero External Data Sent</div>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Standalone browser preview; real AI scoring and persistence connect via a separate backend later.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="badge badge-emerald">Core Capabilities</span>
+            <h2>One Platform. <span class="gradient-text">Every Threat Covered.</span></h2>
+            <p>Explore specialized interfaces for messages, URLs, emails, QR previews, guided safety assistance, and structured threat indicators.</p>
+          </div>
+          <div class="features-grid">
+            <div class="card card-interactive" onclick="enterGuestTool('phishing-detection')" style="cursor:pointer;">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.1rem;">URL Scanner</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Inspect suspicious links, shortened URLs, fake banking pages, and lookalike domains without opening them.</p>
+            </div>
+            <div class="card card-interactive" onclick="enterGuestTool('scam-detection')" style="cursor:pointer;">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.1rem;">Message Scanner</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Evaluate SMS, WhatsApp, delivery, lottery, OTP, loan, investment, and UPI payment fraud messages.</p>
+            </div>
+            <div class="card card-interactive" onclick="enterGuestTool('email-analysis')" style="cursor:pointer;">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.1rem;">Email Scanner</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Review suspicious email subjects, urgent account lock warnings, and impersonation cues.</p>
+            </div>
+            <div class="card card-interactive" onclick="enterGuestTool('qr-scanner')" style="cursor:pointer;">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/></svg>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.1rem;">QR Code Scanner</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Preview QR code images safely and inspect embedded payment or URL payloads before scanning on a phone.</p>
+            </div>
+            <div class="card card-interactive" onclick="enterGuestDemo('user-assistant')" style="cursor:pointer;">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.1rem;">AI Cyber Assistant</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Interactive cyber hygiene assistant explaining phishing, OTP safety, password practices, and scam recovery.</p>
+            </div>
+            <div class="card card-interactive" onclick="enterGuestTool('scam-recovery')" style="cursor:pointer;">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.1rem;">Threat Intelligence</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Job, internship, scholarship, recruiter, certificate, and post-fraud recovery guidance in one place.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="badge badge-emerald">Simple Workflow</span>
+            <h2>How <span class="gradient-text">NexShield</span> Works</h2>
+            <p>Three transparent steps from suspicious input to clear, actionable safety guidance.</p>
+          </div>
+          <div class="steps-grid">
+            <div class="card step-card">
+              <span class="step-num">STEP 01</span>
+              <h3 style="margin:0 0 8px;">1. Paste &amp; Scan</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Choose a dedicated tool and paste the suspicious message, link, email, offer letter, or domain.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">STEP 02</span>
+              <h3 style="margin:0 0 8px;">2. Pattern Analysis</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">In this standalone preview, transparent client-side rules inspect urgency cues, fee demands, and link indicators.</p>
+            </div>
+            <div class="card step-card">
+              <span class="step-num">STEP 03</span>
+              <h3 style="margin:0 0 8px;">3. Get Evidence</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Review a clear HIGH / MEDIUM / LOW demo risk assessment, highlighted warning signs, and recommended safety actions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Section -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="card privacy-box">
+            <div>
+              <span class="badge badge-emerald" style="margin-bottom:12px;">User Safety Notice</span>
+              <h2 style="margin:0 0 12px;font-size:2rem;">Privacy First. <span class="gradient-text">Always.</span></h2>
+              <p style="color:var(--text-secondary);margin:0 0 14px;">
+                Never submit real passwords, OTPs, PINs, CVVs, full Aadhaar numbers, or private bank account details into any web form—including security demos.
+              </p>
+              <p style="color:var(--text-muted);font-size:0.88rem;margin:0;">
+                Important transparency notice: This standalone frontend runs entirely in your browser session using temporary demo data. No backend database or cloud storage is connected here.
+              </p>
+            </div>
+            <div class="card" style="background:rgba(6,13,28,0.85);padding:18px;">
+              <div style="font-weight:700;margin-bottom:10px;color:var(--cyan);">Safe Usage Reminders</div>
+              <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:0.87rem;display:flex;flex-direction:column;gap:8px;">
+                <li>Redact personal IDs and numbers before testing text.</li>
+                <li>Never enter an OTP or UPI PIN to claim a prize or refund.</li>
+                <li>A low demo score never guarantees real-world safety—always verify independently.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom:10px;">
+              <div class="brand-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>NexShield<span class="brand-tag">Detect. Explain. Protect.</span></div>
+            </div>
+            <p style="color:var(--text-muted);font-size:0.85rem;max-width:290px;">
+              Standalone cybersecurity SaaS frontend preview designed for scam awareness, phishing inspection, and user/admin workflows.
+            </p>
+          </div>
+          <div>
+            <h4>Platform</h4>
+            <ul>
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="javascript:void(0)" onclick="enterGuestDemo('user-tools')">Quick Scan Demo</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Access</h4>
+            <ul>
+              <li><a href="javascript:void(0)" onclick="navigate('auth-login')">User Sign In</a></li>
+              <li><a href="javascript:void(0)" onclick="navigate('auth-register')">User Registration</a></li>
+              <li><a href="javascript:void(0)" onclick="navigate('auth-forgot')">Forgot Password</a></li>
+              <li><a href="javascript:void(0)" onclick="navigate('auth-admin')">Designated Admin Login</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Privacy &amp; Scope</h4>
+            <ul>
+              <li><a href="#about">Privacy Guidelines</a></li>
+              <li><span style="color:var(--text-muted);">Frontend Demo Preview Only</span></li>
+              <li><span style="color:var(--text-muted);">No Backend / AWS Connected</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 NexShield. Detect. Explain. Protect.</span>
+          <span>Standalone Single-File Frontend Preview &bull; Demo Data Only</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================================================================
+       VIEW 2A: USER LOGIN
+       ================================================================ -->
+  <div id="view-auth-login" class="view auth-screen hidden">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:22px;">
+        <div class="brand" style="justify-content:center;" onclick="navigate('landing')">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>NexShield<span class="brand-tag">Detect. Explain. Protect.</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="navigate('auth-login')">User Sign In</button>
+          <button class="auth-tab" onclick="navigate('auth-register')">Register</button>
+        </div>
+        <div class="demo-banner" style="margin-bottom:16px;">
+          <span><strong>Frontend Demo Only:</strong> Simulated browser-session sign-in. Real authentication requires a backend.</span>
+        </div>
+        <form id="userLoginForm" onsubmit="handleUserLogin(event)" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="loginEmail">Email or Username</label>
+            <input id="loginEmail" class="input" type="text" placeholder="you@example.com" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="loginPassword">
+              <span>Password</span>
+              <a href="javascript:void(0)" onclick="navigate('auth-forgot')" style="color:var(--cyan);font-size:0.8rem;">Forgot password?</a>
+            </label>
+            <div class="password-wrap">
+              <input id="loginPassword" class="input" type="password" placeholder="Enter your password" required />
+              <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="loginError" class="form-error"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Demo Workspace</button>
+        </form>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="quickDemoUserLogin()">Fill Demo User</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="navigate('landing')">Back to Home</button>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);text-align:center;font-size:0.82rem;color:var(--text-muted);">
+          Designated Administrator? <a href="javascript:void(0)" onclick="navigate('auth-admin')" style="color:var(--cyan);font-weight:600;">Admin Login Preview &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VIEW 2B: USER REGISTRATION (USER ROLE ONLY — NO ADMIN OPTION)
+       ================================================================ -->
+  <div id="view-auth-register" class="view auth-screen hidden">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:22px;">
+        <div class="brand" style="justify-content:center;" onclick="navigate('landing')">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>NexShield<span class="brand-tag">Detect. Explain. Protect.</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="auth-tabs">
+          <button class="auth-tab" onclick="navigate('auth-login')">User Sign In</button>
+          <button class="auth-tab active" onclick="navigate('auth-register')">Register</button>
+        </div>
+        <div class="demo-banner" style="margin-bottom:16px;">
+          <span><strong>Demo Registration:</strong> Public registrations always receive the standard <strong>USER</strong> role in this frontend preview.</span>
+        </div>
+        <form id="userRegisterForm" onsubmit="handleUserRegister(event)" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="regName">Full Name</label>
+            <input id="regName" class="input" type="text" placeholder="e.g. Aarav Sharma" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="regEmail">Email Address</label>
+            <input id="regEmail" class="input" type="email" placeholder="aarav@example.com" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="regPassword">Password (min 8 characters)</label>
+            <div class="password-wrap">
+              <input id="regPassword" class="input" type="password" placeholder="Create a strong password" required />
+              <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="regConfirm">Confirm Password</label>
+            <div class="password-wrap">
+              <input id="regConfirm" class="input" type="password" placeholder="Re-enter password" required />
+              <button type="button" class="password-toggle" onclick="togglePassword('regConfirm', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="registerError" class="form-error"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Demo User Account</button>
+        </form>
+        <div style="margin-top:12px;text-align:center;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="navigate('landing')">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VIEW 2C: FORGOT PASSWORD
+       ================================================================ -->
+  <div id="view-auth-forgot" class="view auth-screen hidden">
+    <div class="auth-card">
+      <div class="card">
+        <span class="badge badge-demo" style="margin-bottom:10px;">Frontend Demo Interface</span>
+        <h2 style="margin:0 0 8px;">Reset Password</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin:0 0 18px;">
+          Enter your email address to preview the password recovery flow. No real email is sent in this standalone frontend.
+        </p>
+        <form onsubmit="handleForgotPassword(event)" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="forgotEmail">Account Email</label>
+            <input id="forgotEmail" class="input" type="email" placeholder="you@example.com" required />
+          </div>
+          <div id="forgotError" class="form-error"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Preview Recovery Notice</button>
+        </form>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;">
+          <button class="btn btn-ghost btn-sm" onclick="navigate('auth-login')">&larr; Back to Sign In</button>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('landing')">Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VIEW 2D: DESIGNATED ADMIN LOGIN (SEPARATE FROM USER AUTH)
+       ================================================================ -->
+  <div id="view-auth-admin" class="view auth-screen hidden">
+    <div class="auth-card">
+      <div class="card" style="border-color:rgba(69,230,208,0.32);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span class="badge badge-info">Designated Admin Portal</span>
+          <span class="badge badge-demo">Frontend Preview</span>
+        </div>
+        <h2 style="margin:0 0 8px;">Single Designated Admin Sign In</h2>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin:0 0 16px;">
+          Only one designated administrator may access platform supervision. Real role authorization will be enforced by the backend when integrated—frontend checks are preview-only.
+        </p>
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="adminEmail">Designated Admin Email</label>
+            <input id="adminEmail" class="input" type="email" placeholder="admin@nexshield.demo" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="adminPassword">Admin Passcode</label>
+            <div class="password-wrap">
+              <input id="adminPassword" class="input" type="password" placeholder="Enter demo admin passcode" required />
+              <button type="button" class="password-toggle" onclick="togglePassword('adminPassword', this)" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="adminLoginError" class="form-error"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Open Admin Dashboard Preview</button>
+        </form>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="fillDemoAdmin()">Fill Preview Admin</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="navigate('auth-login')">User Sign In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VIEW 3: USER WORKSPACE (NO ADMIN NAVIGATION)
+       ================================================================ -->
+  <div id="view-user-workspace" class="view workspace-shell hidden">
+    <aside id="userSidebar" class="sidebar" aria-label="User navigation">
+      <div>
+        <div class="brand" onclick="setUserTab('user-overview')">
+          <div class="brand-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>NexShield<span class="brand-tag">User Workspace</span></div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="sidebar-item active" data-utab="user-overview" onclick="setUserTab('user-overview')">
+            <span>&#9635;</span> Dashboard
+          </button>
+          <button class="sidebar-item" data-utab="user-tools" onclick="setUserTab('user-tools')">
+            <span>&#9881;</span> Security Tools
+          </button>
+          <button class="sidebar-item" data-utab="user-history" onclick="setUserTab('user-history')">
+            <span>&#9716;</span> Analysis History
+          </button>
+          <button class="sidebar-item" data-utab="user-activity" onclick="setUserTab('user-activity')">
+            <span>&#9889;</span> My Activity
+          </button>
+          <button class="sidebar-item" data-utab="user-assistant" onclick="setUserTab('user-assistant')">
+            <span>&#9993;</span> Cyber Assistant
+          </button>
+          <button class="sidebar-item" data-utab="user-settings" onclick="setUserTab('user-settings')">
+            <span>&#9874;</span> Settings
+          </button>
+        </nav>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:14px;">
+        <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:10px;">
+          Signed in as <strong id="sidebarUserName" style="color:var(--text-primary);">Demo User</strong>
+          <div><span class="badge badge-emerald" style="margin-top:4px;">ROLE: USER</span></div>
+        </div>
+        <button class="sidebar-item" style="color:#FCA5A5;" onclick="logoutUser()">
+          <span>&#8617;</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-mobile-toggle" onclick="toggleWorkspaceSidebar('userSidebar')" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <strong id="userPageTitle">Dashboard</strong>
+            <span class="badge badge-demo" style="margin-left:8px;">Demo Mode</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn btn-secondary btn-sm" onclick="setUserTab('user-tools')">All 34 Tools</button>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('landing')">Landing</button>
+        </div>
+      </header>
+
+      <div class="workspace-content">
+        <div class="demo-banner">
+          <span><strong>DEMO MODE INDICATOR:</strong> Client-side preview only. Sample scans generate <strong>DEMO RESULTS</strong> in your current browser session without backend storage or live AI models.</span>
+        </div>
+
+        <!-- User Subview: Dashboard Overview -->
+        <section id="utab-user-overview" class="user-subview">
+          <div class="card" style="margin-bottom:22px;background:linear-gradient(135deg,rgba(16,201,149,0.12),rgba(11,20,37,0.92));border-color:var(--border-strong);">
+            <h2 style="margin:0 0 6px;">Welcome back, <span id="welcomeUserName" class="gradient-text">Demo User</span></h2>
+            <p style="margin:0 0 16px;color:var(--text-secondary);">Run structured demo checks across messages, URLs, emails, job offers, student schemes, and domains.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-primary btn-sm" onclick="openToolById('scam-detection')">Scan a Message</button>
+              <button class="btn btn-secondary btn-sm" onclick="openToolById('phishing-detection')">Inspect a URL</button>
+              <button class="btn btn-secondary btn-sm" onclick="setUserTab('user-assistant')">Open Cyber Assistant</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">SESSION DEMO SCANS</div>
+              <div id="userStatTotal" class="stat-value gradient-text">0</div>
+              <span class="badge badge-demo">Current Session</span>
+            </div>
+            <div class="card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">HIGH-RISK DEMO ALERTS</div>
+              <div id="userStatHigh" class="stat-value" style="color:#FCA5A5;">0</div>
+              <span class="badge badge-high">DEMO RESULTS</span>
+            </div>
+            <div class="card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">AVAILABLE TOOLS</div>
+              <div class="stat-value" style="color:var(--cyan);">34</div>
+              <span class="badge badge-emerald">4 Categories</span>
+            </div>
+            <div class="card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">MY SESSION EVENTS</div>
+              <div id="userStatActivity" class="stat-value">0</div>
+              <span class="badge badge-info">Temporary Log</span>
+            </div>
+          </div>
+
+          <div class="responsive-2col">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h3 style="margin:0;">Quick Access Security Tools</h3>
+                <button class="btn btn-ghost btn-sm" onclick="setUserTab('user-tools')">View All &rarr;</button>
+              </div>
+              <div id="userQuickTools" class="tools-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));"></div>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h3 style="margin:0;">Recent Demo Activity</h3>
+                <button class="btn btn-ghost btn-sm" onclick="setUserTab('user-activity')">All &rarr;</button>
+              </div>
+              <div id="userRecentActivityPreview" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- User Subview: Complete Security Tools Catalogue & Workbench -->
+        <section id="utab-user-tools" class="user-subview hidden">
+          <div id="toolsCatalogView">
+            <div class="filter-bar">
+              <div class="pill-tabs" id="toolCategoryTabs">
+                <button class="pill-tab active" data-cat="all" onclick="filterToolsCategory('all', this)">All Tools (34)</button>
+                <button class="pill-tab" data-cat="scam" onclick="filterToolsCategory('scam', this)">Scam &amp; Communication (15)</button>
+                <button class="pill-tab" data-cat="edu" onclick="filterToolsCategory('edu', this)">Education &amp; Employment (10)</button>
+                <button class="pill-tab" data-cat="web" onclick="filterToolsCategory('web', this)">Website &amp; Domain (5)</button>
+                <button class="pill-tab" data-cat="other" onclick="filterToolsCategory('other', this)">Additional Tools (4)</button>
+              </div>
+              <input id="toolSearchInput" class="input" style="max-width:270px;" type="search" placeholder="Search tools (e.g. UPI, OTP, URL)..." oninput="renderToolCatalog()" />
+            </div>
+            <div id="toolsCatalogGrid" class="tools-grid"></div>
+          </div>
+
+          <!-- Active Single Tool Workbench -->
+          <div id="toolWorkbenchView" class="hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+              <button class="btn btn-secondary btn-sm" onclick="backToToolCatalog()">&larr; Back to Tools Catalogue</button>
+              <span id="activeToolCategoryBadge" class="badge badge-emerald">Category</span>
+            </div>
+
+            <div class="workbench-grid">
+              <div class="card">
+                <h2 id="activeToolTitle" style="margin:0 0 6px;">Tool Name</h2>
+                <p id="activeToolDesc" style="margin:0 0 18px;color:var(--text-secondary);font-size:0.9rem;"></p>
+                <form id="activeToolForm" onsubmit="runActiveToolDemo(event)" novalidate>
+                  <div id="activeToolFields"></div>
+                  <div id="activeToolError" class="form-error"></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <button id="activeToolSubmitBtn" type="submit" class="btn btn-primary">Run Demo Analysis</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadToolSample()">Load Sample Input</button>
+                    <button type="button" class="btn btn-ghost" onclick="resetActiveTool()">Clear</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Demo Result Panel -->
+              <div class="card" id="toolResultCard">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+                  <h3 style="margin:0;">Analysis Result</h3>
+                  <span class="badge badge-demo">DEMO RESULT</span>
+                </div>
+                <div id="toolResultBody">
+                  <div style="padding:28px 12px;text-align:center;color:var(--text-muted);">
+                    Submit sample content on the left to preview a structured NexShield demo risk assessment.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- User Subview: Analysis History -->
+        <section id="utab-user-history" class="user-subview hidden">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h2 style="margin:0 0 4px;">Analysis History</h2>
+                <span class="badge badge-demo">Temporary Browser Session Demo Data Only</span>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="clearDemoHistory()">Clear Session History</button>
+            </div>
+            <div class="filter-bar">
+              <input id="historySearch" class="input" style="max-width:250px;" type="search" placeholder="Search history..." oninput="renderHistoryTable()" />
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <select id="historyToolFilter" class="input" style="width:auto;" onchange="renderHistoryTable()">
+                  <option value="all">All Tools</option>
+                </select>
+                <select id="historyRiskFilter" class="input" style="width:auto;" onchange="renderHistoryTable()">
+                  <option value="all">All Risk Levels</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="LOW">LOW</option>
+                </select>
+              </div>
+            </div>
+            <div id="historyTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- User Subview: My Activity -->
+        <section id="utab-user-activity" class="user-subview hidden">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h2 style="margin:0 0 4px;">My Activity</h2>
+                <span class="badge badge-demo">Session-Only Demo Activity Log</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="setUserTab('user-tools')">Run New Demo Scan</button>
+            </div>
+            <div id="userActivityList"></div>
+          </div>
+        </section>
+
+        <!-- User Subview: Cyber Assistant -->
+        <section id="utab-user-assistant" class="user-subview hidden">
+          <div class="card chat-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:10px;">
+              <div>
+                <h2 style="margin:0;font-size:1.2rem;">NexShield Cyber Safety Assistant</h2>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Ask about phishing, OTP safety, UPI fraud, fake jobs, or password protection.</div>
+              </div>
+              <span class="badge badge-demo">DEMO ASSISTANT</span>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+              <button class="pill-tab" onclick="askPresetAssistant('How do I spot a phishing link?')">Phishing links?</button>
+              <button class="pill-tab" onclick="askPresetAssistant('Someone asked my OTP for a refund. Is it safe?')">OTP for refund?</button>
+              <button class="pill-tab" onclick="askPresetAssistant('How to verify a job or internship offer?')">Verify job offer?</button>
+              <button class="pill-tab" onclick="askPresetAssistant('What if a scan shows low risk? Is it definitely safe?')">Guaranteed safe?</button>
+            </div>
+            <form onsubmit="sendAssistantMessage(event)" style="display:flex;gap:10px;">
+              <input id="chatInput" class="input" type="text" placeholder="Ask a cybersecurity question..." required />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- User Subview: Settings -->
+        <section id="utab-user-settings" class="user-subview hidden">
+          <div class="workbench-grid">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h2 style="margin:0;">Profile &amp; Preferences</h2>
+                <span class="badge badge-demo">Not Saved to Backend</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="setName">Display Name</label>
+                <input id="setName" class="input" type="text" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="setEmail">Email</label>
+                <input id="setEmail" class="input" type="email" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Assigned Role</label>
+                <input class="input" type="text" value="USER (Read-Only — Public accounts cannot self-promote)" disabled />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="setTheme">Theme Accent Preview</label>
+                <select id="setTheme" class="input" onchange="applyThemePreview(this.value)">
+                  <option value="emerald">Emerald &amp; Cyan (Default NexShield)</option>
+                  <option value="teal">Deep Turquoise Contrast</option>
+                </select>
+              </div>
+              <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
+                <input id="setNotif" type="checkbox" checked /> Enable in-browser demo toast notifications
+              </label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="saveUserSettingsPreview()">Update Preview Preferences</button>
+                <button class="btn btn-danger" onclick="logoutUser()">Logout</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Account &amp; Role Separation</h3>
+              <p style="color:var(--text-secondary);font-size:0.9rem;">
+                In this frontend preview, settings apply only to the current browser session and are not saved to any backend database.
+              </p>
+              <p style="color:var(--text-muted);font-size:0.86rem;">
+                Role enforcement: Standard accounts always remain <strong>USER</strong>. Only one designated administrator exists platform-wide and is provisioned via an authorized backend process when integrated.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VIEW 4: SINGLE DESIGNATED ADMIN DASHBOARD (COMPLETELY SEPARATE)
+       ================================================================ -->
+  <div id="view-admin-workspace" class="view workspace-shell hidden">
+    <aside id="adminSidebar" class="sidebar" aria-label="Admin navigation">
+      <div>
+        <div class="brand" onclick="setAdminTab('admin-overview')">
+          <div class="brand-icon" style="border-color:rgba(69,230,208,0.55);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#45E6D0" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+          </div>
+          <div>NexShield<span class="brand-tag" style="color:var(--cyan);">Admin Supervision</span></div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="sidebar-item active" data-atab="admin-overview" onclick="setAdminTab('admin-overview')">
+            <span>&#9635;</span> Admin Overview
+          </button>
+          <button class="sidebar-item" data-atab="admin-users" onclick="setAdminTab('admin-users')">
+            <span>&#9787;</span> User Management
+          </button>
+          <button class="sidebar-item" data-atab="admin-activity" onclick="setAdminTab('admin-activity')">
+            <span>&#9889;</span> User Activity
+          </button>
+          <button class="sidebar-item" data-atab="admin-analytics" onclick="setAdminTab('admin-analytics')">
+            <span>&#9776;</span> Threat Analytics
+          </button>
+          <button class="sidebar-item" data-atab="admin-reports" onclick="setAdminTab('admin-reports')">
+            <span>&#9998;</span> Security Reports
+          </button>
+          <button class="sidebar-item" data-atab="admin-settings" onclick="setAdminTab('admin-settings')">
+            <span>&#9881;</span> Platform Settings
+          </button>
+          <button class="sidebar-item" data-atab="admin-profile" onclick="setAdminTab('admin-profile')">
+            <span>&#9733;</span> Admin Profile
+          </button>
+        </nav>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:14px;">
+        <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:10px;">
+          <strong style="color:var(--text-primary);">Designated Admin</strong>
+          <div><span class="badge badge-info" style="margin-top:4px;">SINGLE ADMIN PREVIEW</span></div>
+        </div>
+        <button class="sidebar-item" style="color:#FCA5A5;" onclick="logoutAdmin()">
+          <span>&#8617;</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-mobile-toggle" onclick="toggleWorkspaceSidebar('adminSidebar')" aria-label="Admin Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <strong id="adminPageTitle">Admin Overview</strong>
+            <span class="badge badge-demo" style="margin-left:8px;">Frontend Admin Preview &bull; DEMO DATA</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn btn-secondary btn-sm" onclick="setAdminTab('admin-analytics')">Charts</button>
+          <button class="btn btn-ghost btn-sm" onclick="logoutAdmin()">Exit Admin</button>
+        </div>
+      </header>
+
+      <div class="workspace-content">
+        <div class="demo-banner">
+          <span><strong>SINGLE DESIGNATED ADMIN PREVIEW:</strong> All metrics, user rows, activity logs, charts, and reports below are <strong>DEMO DATA</strong>. Real admin authorization and database records will be enforced by the backend later.</span>
+        </div>
+
+        <!-- Admin A: Overview -->
+        <section id="atab-admin-overview" class="admin-subview">
+          <div class="kpi-grid">
+            <div class="card">
+              <div style="font-size:0.78rem;color:var(--text-muted);">REGISTERED USERS <span class="badge badge-demo">DEMO DATA</span></div>
+              <div id="admKpiUsers" class="stat-value gradient-text">6</div>
+            </div>
+            <div class="card">
+              <div style="font-size:0.78rem;color:var(--text-muted);">TOTAL ANALYSES <span class="badge badge-demo">DEMO DATA</span></div>
+              <div id="admKpiTotal" class="stat-value">48</div>
+            </div>
+            <div class="card">
+              <div style="font-size:0.78rem;color:var(--text-muted);">HIGH-RISK DETECTIONS <span class="badge badge-demo">DEMO DATA</span></div>
+              <div id="admKpiHigh" class="stat-value" style="color:#FCA5A5;">19</div>
+            </div>
+            <div class="card">
+              <div style="font-size:0.78rem;color:var(--text-muted);">MEDIUM-RISK DETECTIONS <span class="badge badge-demo">DEMO DATA</span></div>
+              <div id="admKpiMed" class="stat-value" style="color:#FCD34D;">17</div>
+            </div>
+            <div class="card">
+              <div style="font-size:0.78rem;color:var(--text-muted);">LOW-RISK DETECTIONS <span class="badge badge-demo">DEMO DATA</span></div>
+              <div id="admKpiLow" class="stat-value" style="color:#6EE7B7;">12</div>
+            </div>
+          </div>
+
+          <div class="workbench-grid">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h3 style="margin:0;">Recent Platform Activity (DEMO DATA)</h3>
+                <button class="btn btn-ghost btn-sm" onclick="setAdminTab('admin-activity')">Full Log &rarr;</button>
+              </div>
+              <div id="adminOverviewActivity"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Platform Architecture &amp; Governance</h3>
+              <p style="color:var(--text-secondary);font-size:0.89rem;">
+                NexShield enforces a single designated Administrator policy. Public registrations always receive the <strong>USER</strong> role and never see Admin navigation.
+              </p>
+              <div style="padding:12px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);">
+                <strong style="color:var(--cyan);display:block;margin-bottom:6px;">Future Backend &amp; AWS Responsibility</strong>
+                Backend services (DynamoDB, S3, CloudWatch, Secrets Manager, Lambda, API Gateway, Textract) are planned on the separate Flask backend—none are active or connected from this standalone frontend.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin B: User Management -->
+        <section id="atab-admin-users" class="admin-subview hidden">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h2 style="margin:0 0 4px;">User Management</h2>
+                <span class="badge badge-demo">DEMO DATA &bull; Role Editing Disabled in Frontend</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input id="adminUserSearch" class="input" style="max-width:230px;" type="search" placeholder="Search name or email..." oninput="renderAdminUsers()" />
+                <select id="adminUserFilter" class="input" style="width:auto;" onchange="renderAdminUsers()">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="adminUsersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin C: User Activity Monitoring -->
+        <section id="atab-admin-activity" class="admin-subview hidden">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h2 style="margin:0 0 4px;">User Activity Monitoring</h2>
+                <span class="badge badge-demo">DEMO DATA &bull; Login &amp; Analysis Examples</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input id="adminActSearch" class="input" style="max-width:230px;" type="search" placeholder="Search user or event..." oninput="renderAdminActivity()" />
+                <select id="adminActFilter" class="input" style="width:auto;" onchange="renderAdminActivity()">
+                  <option value="all">All Activity Types</option>
+                  <option value="LOGIN">Login Events</option>
+                  <option value="ANALYSIS">Analysis Events</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Timestamp</th><th>User</th><th>Event</th><th>Tool / Context</th><th>Risk</th></tr>
+                </thead>
+                <tbody id="adminActivityTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin D: Threat Analytics -->
+        <section id="atab-admin-analytics" class="admin-subview hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h2 style="margin:0;">Threat Analytics</h2>
+            <span class="badge badge-demo">SAMPLE DEMO CHARTS ONLY</span>
+          </div>
+          <div class="charts-grid">
+            <div class="card chart-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong>Risk Distribution (DEMO DATA)</strong>
+                <span class="badge badge-emerald">Sample Share</span>
+              </div>
+              <div id="chartRiskDistribution"></div>
+            </div>
+            <div class="card chart-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong>Weekly Analysis Trend (DEMO DATA)</strong>
+                <span class="badge badge-emerald">7-Day Sample</span>
+              </div>
+              <div id="chartTrends"></div>
+            </div>
+            <div class="card chart-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong>Top Tool Usage (DEMO DATA)</strong>
+                <span class="badge badge-emerald">Sample Counts</span>
+              </div>
+              <div id="chartToolUsage"></div>
+            </div>
+            <div class="card chart-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong>Threat Categories (DEMO DATA)</strong>
+                <span class="badge badge-emerald">Sample Breakdown</span>
+              </div>
+              <div id="chartThreatCategories"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin E: Security Reports -->
+        <section id="atab-admin-reports" class="admin-subview hidden">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h2 style="margin:0 0 4px;">Security Reports</h2>
+                <span class="badge badge-demo">Sample Report Preview (DEMO DATA)</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Report ID</th><th>Title</th><th>Type</th><th>Created Date</th><th>Risk Category</th><th>Action</th></tr>
+                </thead>
+                <tbody id="adminReportsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin F: Platform Settings -->
+        <section id="atab-admin-settings" class="admin-subview hidden">
+          <div class="workbench-grid">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h2 style="margin:0;">Platform Settings</h2>
+                <span class="badge badge-demo">Frontend Preview Only</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Platform Name</label>
+                <input class="input" type="text" value="NexShield — Detect. Explain. Protect." />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Public Registration Role Policy</label>
+                <input class="input" type="text" value="Strict USER Role Only (Single Designated Admin Locked)" disabled />
+              </div>
+              <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:10px;cursor:pointer;">
+                <input type="checkbox" checked /> Highlight HIGH risk demo notifications in supervision feed
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
+                <input type="checkbox" checked /> Show non-guarantee safety warnings on all results
+              </label>
+              <button class="btn btn-primary" onclick="showToast('Preview settings updated in browser only (not saved to a backend).')">Apply Preview Settings</button>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top:0;">Planned Backend &amp; AWS Services (Inactive Here)</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);">The standalone frontend does not connect to AWS. These services belong exclusively to the separate backend project:</p>
+              <ul style="margin:0;padding-left:18px;color:var(--text-muted);font-size:0.85rem;display:flex;flex-direction:column;gap:7px;">
+                <li>Amazon DynamoDB — Planned backend history storage (Not connected)</li>
+                <li>Amazon S3 — Planned private report storage (Not connected)</li>
+                <li>Amazon CloudWatch — Planned backend logging (Not connected)</li>
+                <li>AWS Secrets Manager — Planned backend secret storage (Not connected)</li>
+                <li>AWS Lambda &amp; API Gateway — Planned serverless runtime (Not connected)</li>
+                <li>Amazon Textract — Planned document OCR (Not connected)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin G: Admin Profile -->
+        <section id="atab-admin-profile" class="admin-subview hidden">
+          <div class="card" style="max-width:560px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <h2 style="margin:0;">Admin Profile</h2>
+              <span class="badge badge-info">DESIGNATED ADMIN (PREVIEW)</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Administrator Name</label>
+              <input class="input" type="text" value="Designated NexShield Administrator" disabled />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Admin Email</label>
+              <input id="admProfileEmail" class="input" type="text" value="admin@nexshield.demo" disabled />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Provisioning Note</label>
+              <input class="input" type="text" value="Assigned via authorized backend process (not public signup)" disabled />
+            </div>
+            <button class="btn btn-danger" onclick="logoutAdmin()">Logout from Admin Preview</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       JAVASCRIPT APPLICATION CONTROLLER (STANDALONE FRONTEND ONLY)
+       ================================================================ -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------
+         1. COMPLETE 34-TOOL CATALOGUE DEFINITION
+         ---------------------------------------------------------------- */
+      const TOOLS = [
+        // A. Scam and Communication Detection (15)
+        { id: "scam-detection", cat: "scam", catLabel: "Scam & Communication", name: "Scam Detection", mode: "text", desc: "Analyze suspicious text messages for urgency, payment lures, and social-engineering cues.", sample: { text: "URGENT: Your bank KYC is suspended! Share OTP 482910 and update at http://kyc-update-alert.xyz immediately." } },
+        { id: "phishing-detection", cat: "scam", catLabel: "Scam & Communication", name: "Phishing Detection", mode: "url", desc: "Inspect website URLs statically for suspicious TLDs, lookalike words, and obfuscation.", sample: { url: "http://paypa1-secure.login-verify.xyz/account/update" } },
+        { id: "job-scam-detection", cat: "scam", catLabel: "Scam & Communication", name: "Job Scam Detection", mode: "text", desc: "Check recruitment offers for registration fees, unrealistic salary claims, and data harvesting.", sample: { text: "Work from home data entry! Guaranteed job without interview, earn Rs 5000 daily. Pay Rs 999 registration fee." } },
+        { id: "email-analysis", cat: "scam", catLabel: "Scam & Communication", name: "Email Analysis", mode: "email", desc: "Review email subject and body for urgent suspension threats, fake invoices, and suspicious links.", sample: { subject: "URGENT: Unauthorized sign-in detected", body: "Your account will be locked in 24 hours. Verify your password immediately at http://secure-verify-mail.top" } },
+        { id: "email-scam", cat: "scam", catLabel: "Scam & Communication", name: "Email Scam Detection", mode: "email_sender", desc: "Inspect sender domain, email subject, and message body for brand impersonation indicators.", sample: { sender: "Bank Support <support123@gmail.com>", subject: "Account Suspended - Immediate Action", body: "Click the link to reset your password and share OTP." } },
+        { id: "delivery-scam", cat: "scam", catLabel: "Scam & Communication", name: "Delivery Scam", mode: "text", desc: "Analyze fake parcel delivery or incomplete address update SMS messages.", sample: { text: "India Post: Your parcel is held due to incomplete address. Update address and pay Rs 25 redelivery fee at http://parcel-track.xyz" } },
+        { id: "sms-fraud", cat: "scam", catLabel: "Scam & Communication", name: "SMS Fraud", mode: "text", desc: "Identify fraudulent SMS alerts claiming SIM deactivation, KYC expiry, or power disconnection.", sample: { text: "TRAI Alert: Your SIM card will be blocked tonight. Update PAN & KYC immediately via bit.ly/sim-kyc-fix" } },
+        { id: "whatsapp-fraud", cat: "scam", catLabel: "Scam & Communication", name: "WhatsApp Fraud", mode: "text", desc: "Check WhatsApp forwards offering cashback, video-like tasks, or remote screen-sharing.", sample: { text: "Congratulations! Claim Rs 2,500 WhatsApp cashback reward. Install AnyDesk QuickSupport for verification." } },
+        { id: "lottery-scam", cat: "scam", catLabel: "Scam & Communication", name: "Lottery Scam", mode: "text", desc: "Detect fake lottery, KBC jackpot, and advance-fee prize claim scams.", sample: { text: "Congratulations! You won Rs 10 lakh in lucky draw! Pay Rs 1,500 processing fee first to claim prize." } },
+        { id: "otp-scam", cat: "scam", catLabel: "Scam & Communication", name: "OTP Scam", mode: "text", desc: "Flag messages attempting to trick you into sharing a one-time password or PIN.", sample: { text: "OTP batao, Rs 2,000 cashback reward milega! Share 6-digit code urgently." } },
+        { id: "customer-care-scam", cat: "scam", catLabel: "Scam & Communication", name: "Customer Care Scam", mode: "text", desc: "Analyze fake customer support messages asking for remote apps or ₹1 verification transfers.", sample: { text: "Customer Care Helpline: Download TeamViewer and enter UPI PIN for Rs 1 refund verification." } },
+        { id: "investment-scam", cat: "scam", catLabel: "Scam & Communication", name: "Investment Scam", mode: "text", desc: "Spot unrealistic multiplied return promises and Telegram VIP trading traps.", sample: { text: "Rs 5,000 ko Rs 50,000 banao in 3 days! 100% guaranteed profit on our Telegram VIP crypto group." } },
+        { id: "loan-scam", cat: "scam", catLabel: "Scam & Communication", name: "Loan Scam", mode: "text", desc: "Detect instant loan scams demanding upfront processing, file, or insurance fees.", sample: { text: "Instant personal loan approved without CIBIL! Loan se pehle Rs 999 processing fee pay karo." } },
+        { id: "refund-scam", cat: "scam", catLabel: "Scam & Communication", name: "Refund Scam", mode: "text", desc: "Identify fake refund messages requesting an OTP, UPI PIN, or QR scan.", sample: { text: "Your failed order refund is ready. Scan QR code and enter your UPI PIN to receive money." } },
+        { id: "upi-fraud", cat: "scam", catLabel: "Scam & Communication", name: "UPI Fraud", mode: "upi", desc: "Inspect suspicious UPI collect requests, VPA handles, and advance-for-reward lures.", sample: { upi_id: "rewardclaim99@ybl", text: "Pay Rs 499 advance via UPI collect request to unlock Rs 5,000 cashback." } },
+
+        // B. Education and Employment Fraud (10)
+        { id: "internship-scam", cat: "edu", catLabel: "Education & Employment", name: "Internship Scam", mode: "text", desc: "Detect fake internships charging registration, training, or certificate fees.", sample: { text: "Selected for remote Software Internship! No interview. Pay Rs 799 registration fee to confirm seat." } },
+        { id: "scholarship-scam", cat: "edu", catLabel: "Education & Employment", name: "Scholarship Scam", mode: "text", desc: "Spot fraudulent scholarship grants demanding processing fees or banking secrets.", sample: { text: "National Student Scholarship approved! Pay Rs 500 claim fee and share bank OTP urgently." } },
+        { id: "admission-scam", cat: "edu", catLabel: "Education & Employment", name: "Admission Scam", mode: "text", desc: "Identify guaranteed college admission offers demanding advance token payments.", sample: { text: "Guaranteed MBBS admission without NEET merit! Pay Rs 50,000 advance booking today for management seat." } },
+        { id: "course-scam", cat: "edu", catLabel: "Education & Employment", name: "Course Scam", mode: "text", desc: "Check online course ads making fake 100% job placement guarantees and countdown pressure.", sample: { text: "100% job placement guarantee! Earn 18 LPA after 4 weeks. Enroll in 30 mins and pay Rs 9,999 now." } },
+        { id: "training-institute-scam", cat: "edu", catLabel: "Education & Employment", name: "Training Institute Scam", mode: "text", desc: "Analyze training institute offers promising proxy interviews, fake experience letters, or deposits.", sample: { text: "100% MNC placement training with proxy interview support! Pay security deposit to institutehr@gmail.com." } },
+        { id: "placement-scam", cat: "edu", catLabel: "Education & Employment", name: "Placement Scam", mode: "text", desc: "Flag placement agencies asking money in exchange for guaranteed corporate hiring.", sample: { text: "Job guarantee ke liye Rs 5,000 pay karo, direct MNC joining without interview." } },
+        { id: "freelancing-scam", cat: "edu", catLabel: "Education & Employment", name: "Freelancing Scam", mode: "text", desc: "Spot data-entry deposits, captcha-typing scams, and prepaid wallet tasks.", sample: { text: "Work from home data entry typing job! Earn Rs 3,000 daily. Deposit Rs 1,500 security money first." } },
+        { id: "offer-letter-scam", cat: "edu", catLabel: "Education & Employment", name: "Offer Letter Scam", mode: "offer", desc: "Inspect suspicious offer letter text and optional file preview for deposit demands.", sample: { text: "Congratulations! Direct joining offer letter attached. Pay Rs 2,500 refundable laptop deposit to hrdesk@gmail.com." } },
+        { id: "recruiter-verification", cat: "edu", catLabel: "Education & Employment", name: "Recruiter Verification", mode: "recruiter", desc: "Review recruiter email domain, company name, and communication channel cues.", sample: { name: "Rahul HR", email: "hr.tcs.careers@gmail.com", company: "Tata Consultancy", text: "Contact on Telegram and pay verification deposit." } },
+        { id: "certificate-verification", cat: "edu", catLabel: "Education & Employment", name: "Certificate Verification", mode: "certificate", desc: "Check certificate ID format, issuer domain indicators, and preview uploaded certificate files.", sample: { cert_id: "INT-2026-0094", issuer: "Global Tech Labs", url: "https://verify-cert-portal.xyz/check" } },
+
+        // C. Website and Domain Security (5)
+        { id: "company-website", cat: "web", catLabel: "Website & Domain", name: "Company Website Check", mode: "url", desc: "Assess whether a company career portal shows high-abuse TLDs or lookalike traits.", sample: { url: "http://infosys-careers-apply.xyz/jobs" } },
+        { id: "website-trust", cat: "web", catLabel: "Website & Domain", name: "Website Trust Check", mode: "url", desc: "Check HTTPS usage, IP literals, subdomain depth, and suspicious URL tokens.", sample: { url: "http://mega-deals-shop99.top/checkout" } },
+        { id: "short-url-scan", cat: "web", catLabel: "Website & Domain", name: "Short URL Scan", mode: "url", desc: "Identify shortened link domains and embedded redirect query parameters.", sample: { url: "https://bit.ly/claim-bonus?redirect=http://evil-login.xyz" } },
+        { id: "fake-banking-website", cat: "web", catLabel: "Website & Domain", name: "Fake Banking Website Detection", mode: "url", desc: "Detect banking brand impersonation and credential/KYC lures in website URLs.", sample: { url: "https://sb1-netbanking-kyc.xyz/login" } },
+        { id: "domain-lookalike", cat: "web", catLabel: "Website & Domain", name: "Domain Lookalike Detection", mode: "domain", desc: "Compare a submitted domain against common homoglyphs (0/o, 1/i) and brand misspellings.", sample: { url: "g00gle-secure.com" } },
+
+        // D. Additional Tools (4)
+        { id: "privacy-check", cat: "other", catLabel: "Additional Tools", name: "Privacy Check", mode: "privacy", desc: "Preview sensitive patterns (emails, phone numbers, IDs) in sample text—never paste real secrets.", sample: { text: "Demo sample: Contact 9876500000 or demo.user@example.com for details." } },
+        { id: "qr-scanner", cat: "other", catLabel: "Additional Tools", name: "QR Code Scanner", mode: "qr", desc: "Upload a QR image to preview it locally and inspect an optional decoded text/URL payload.", sample: { text: "upi://pay?pa=prize99@ybl&pn=ClaimReward&am=999" } },
+        { id: "cyber-assistant", cat: "other", catLabel: "Additional Tools", name: "Cyber Assistant", mode: "assistant_redirect", desc: "Open the interactive chat-style Cyber Safety Assistant for cybersecurity guidance.", sample: {} },
+        { id: "scam-recovery", cat: "other", catLabel: "Additional Tools", name: "Scam Recovery Guidance", mode: "recovery", desc: "Guided post-incident checklist to help respond after a suspected financial or credential scam.", sample: { incident_type: "UPI / Financial Fraud", amount: "2000", text: "Transferred Rs 2,000 for a fake job offer and shared OTP." } }
+      ];
+
+      /* ----------------------------------------------------------------
+         2. IN-MEMORY SESSION DEMO STATE (NO BACKEND / NO PERSISTENCE)
+         ---------------------------------------------------------------- */
+      const state = {
+        currentView: "landing",
+        userTab: "user-overview",
+        adminTab: "admin-overview",
+        activeToolFilter: "all",
+        activeToolId: null,
+        userSession: null,   // { name, email, role: "USER", isGuest }
+        adminSession: null,  // { email, role: "ADMIN" }
+        notificationsEnabled: true,
+        demoHistory: [],     // Current session demo scan history
+        userActivity: [],    // Current session demo user activity
+        // Sample Demo Data strictly for Admin Dashboard Preview
+        adminDemoUsers: [
+          { id: 1, name: "NexShield Admin", email: "admin@nexshield.demo", role: "ADMIN", status: "Active", registered: "2026-01-10", scans: 4, note: "Single designated administrator (backend-provisioned)." },
+          { id: 2, name: "Aarav Sharma", email: "aarav@example.com", role: "USER", status: "Active", registered: "2026-11-02", scans: 14, note: "Standard demo user account." },
+          { id: 3, name: "Priya Nair", email: "priya.n@example.com", role: "USER", status: "Active", registered: "2026-11-18", scans: 11, note: "Standard demo user account." },
+          { id: 4, name: "Kabir Verma", email: "kabir.v@example.com", role: "USER", status: "Active", registered: "2026-12-01", scans: 9, note: "Standard demo user account." },
+          { id: 5, name: "Meera Iyer", email: "meera@example.com", role: "USER", status: "Inactive", registered: "2026-12-04", scans: 3, note: "Demo inactive account sample." },
+          { id: 6, name: "Rohan Das", email: "rohan.d@example.com", role: "USER", status: "Active", registered: "2026-12-12", scans: 7, note: "Standard demo user account." }
+        ],
+        adminDemoActivity: [
+          { time: "10:42 UTC", user: "aarav@example.com", type: "LOGIN", detail: "Demo user login preview", risk: "LOW" },
+          { time: "10:44 UTC", user: "aarav@example.com", type: "ANALYSIS", detail: "UPI Fraud check (DEMO RESULT)", risk: "HIGH" },
+          { time: "10:31 UTC", user: "priya.n@example.com", type: "ANALYSIS", detail: "Internship Scam check (DEMO RESULT)", risk: "HIGH" },
+          { time: "10:15 UTC", user: "kabir.v@example.com", type: "LOGIN", detail: "Demo user login preview", risk: "LOW" },
+          { time: "09:58 UTC", user: "rohan.d@example.com", type: "ANALYSIS", detail: "Website Trust Check (DEMO RESULT)", risk: "MEDIUM" },
+          { time: "09:40 UTC", user: "priya.n@example.com", type: "ANALYSIS", detail: "Email Analysis (DEMO RESULT)", risk: "LOW" }
+        ],
+        adminDemoReports: [
+          { id: "RPT-104", title: "Weekly UPI & OTP Scam Trend Summary", type: "Threat Digest", date: "2026-12-18", risk: "HIGH", summary: "Sample report illustrating elevated UPI collect and OTP lure patterns in demo submissions." },
+          { id: "RPT-103", title: "Student Internship & Offer Letter Patterns", type: "Education Fraud", date: "2026-12-16", risk: "HIGH", summary: "Sample summary of registration-fee internship scams and personal-email offer letters." },
+          { id: "RPT-102", title: "Lookalike Banking Domain Indicators", type: "Domain Security", date: "2026-12-14", risk: "MEDIUM", summary: "Sample overview of character-substitution lookalike domains reviewed in demo checks." },
+          { id: "RPT-101", title: "General Privacy Hygiene Sample Audit", type: "Privacy Overview", date: "2026-12-10", risk: "LOW", summary: "Sample reminder highlighting safe handling of phone numbers and email identifiers." }
+        ]
+      };
+
+      /* ----------------------------------------------------------------
+         3. VIEW & NAVIGATION ROUTING
+         ---------------------------------------------------------------- */
+      window.navigate = function (viewId) {
+        document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+        const target = document.getElementById("view-" + viewId);
+        if (target) {
+          target.classList.remove("hidden");
+          state.currentView = viewId;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        if (viewId === "user-workspace") {
+          syncUserUI();
+        }
+        if (viewId === "admin-workspace") {
+          syncAdminUI();
+        }
+      };
+
+      window.scrollToTop = function () {
+        navigate("landing");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.toggleMobileNav = function () {
+        document.getElementById("mobileDrawer").classList.toggle("open");
+      };
+
+      window.closeMobileNav = function () {
+        document.getElementById("mobileDrawer").classList.remove("open");
+      };
+
+      window.toggleWorkspaceSidebar = function (sidebarId) {
+        document.getElementById(sidebarId).classList.toggle("open");
+      };
+
+      function closeWorkspaceSidebars() {
+        document.getElementById("userSidebar").classList.remove("open");
+        document.getElementById("adminSidebar").classList.remove("open");
+      }
+
+      /* ----------------------------------------------------------------
+         4. TOASTS, MODALS & PASSWORD VISIBILITY
+         ---------------------------------------------------------------- */
+      window.showToast = function (message, variant = "info") {
+        if (!state.notificationsEnabled && variant === "info") return;
+        const stack = document.getElementById("toastStack");
+        const el = document.createElement("div");
+        el.className = "toast " + (variant === "error" ? "error" : variant === "warning" ? "warning" : "");
+        const dotColor = variant === "error" ? "#EF4444" : variant === "warning" ? "#F59E0B" : "#10C995";
+        el.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span><span>${escapeHtml(message)}</span>`;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          setTimeout(() => el.remove(), 250);
+        }, 3600);
+      };
+
+      window.openModal = function (title, htmlContent) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").innerHTML = htmlContent;
+        document.getElementById("modalBackdrop").classList.remove("hidden");
+      };
+
+      window.closeModal = function () {
+        document.getElementById("modalBackdrop").classList.add("hidden");
+      };
+
+      document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "modalBackdrop") closeModal();
+      });
+
+      window.togglePassword = function (inputId, btn) {
+        const input = document.getElementById(inputId);
+        const isPwd = input.type === "password";
+        input.type = isPwd ? "text" : "password";
+        btn.style.color = isPwd ? "#45E6D0" : "";
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? "").replace(/[&<>"']/g, s => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[s]));
+      }
+
+      /* ----------------------------------------------------------------
+         5. AUTHENTICATION FLOWS (FRONTEND DEMO ONLY)
+         ---------------------------------------------------------------- */
+      window.quickDemoUserLogin = function () {
+        document.getElementById("loginEmail").value = "aarav@example.com";
+        document.getElementById("loginPassword").value = "DemoPass@2026";
+        showToast("Filled sample demo user credentials.");
+      };
+
+      window.handleUserLogin = function (e) {
+        e.preventDefault();
+        const identifier = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const err = document.getElementById("loginError");
+        err.textContent = "";
+
+        if (!identifier || password.length < 6) {
+          err.textContent = "Please enter a valid email/username and a password of at least 6 characters.";
+          showToast("Check your login fields.", "error");
+          return;
+        }
+
+        const displayName = identifier.includes("@") ? identifier.split("@")[0] : identifier;
+        state.userSession = {
+          name: displayName.charAt(0).toUpperCase() + displayName.slice(1),
+          email: identifier.includes("@") ? identifier : `${identifier}@example.com`,
+          role: "USER",
+          isGuest: false
+        };
+        logUserActivity("DEMO LOGIN", "Signed in to User Demo Workspace (Frontend Preview)");
+        showToast("Signed in to User Demo Workspace.");
+        navigate("user-workspace");
+        setUserTab("user-overview");
+      };
+
+      window.handleUserRegister = function (e) {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const pwd = document.getElementById("regPassword").value;
+        const confirm = document.getElementById("regConfirm").value;
+        const err = document.getElementById("registerError");
+        err.textContent = "";
+
+        if (name.length < 2) {
+          err.textContent = "Please enter your full name (at least 2 characters).";
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err.textContent = "Please enter a valid email address.";
+          return;
+        }
+        if (pwd.length < 8) {
+          err.textContent = "Password must be at least 8 characters.";
+          return;
+        }
+        if (pwd !== confirm) {
+          err.textContent = "Passwords do not match.";
+          return;
+        }
+
+        // Strict single-admin policy: public registration ALWAYS assigns USER role only.
+        state.userSession = {
+          name: name,
+          email: email,
+          role: "USER",
+          isGuest: false
+        };
+        logUserActivity("DEMO REGISTER", "Created standard USER demo session (Frontend Preview)");
+        showToast("Demo account created with USER role.");
+        navigate("user-workspace");
+        setUserTab("user-overview");
+      };
+
+      window.handleForgotPassword = function (e) {
+        e.preventDefault();
+        const email = document.getElementById("forgotEmail").value.trim();
+        const err = document.getElementById("forgotError");
+        err.textContent = "";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err.textContent = "Please enter a valid email address.";
+          return;
+        }
+        showToast("Demo recovery preview: No real email is sent without a backend.");
+        openModal(
+          "Password Recovery Preview",
+          `<p style="color:var(--text-secondary);margin-top:0;">If a backend were connected, recovery instructions would be sent to <strong>${escapeHtml(email)}</strong>.</p>
+           <span class="badge badge-demo">Frontend Demo Notice Only</span>`
+        );
+      };
+
+      window.fillDemoAdmin = function () {
+        document.getElementById("adminEmail").value = "admin@nexshield.demo";
+        document.getElementById("adminPassword").value = "AdminPreview@2026";
+        showToast("Filled Admin preview credentials.");
+      };
+
+      window.handleAdminLogin = function (e) {
+        e.preventDefault();
+        const email = document.getElementById("adminEmail").value.trim();
+        const pwd = document.getElementById("adminPassword").value;
+        const err = document.getElementById("adminLoginError");
+        err.textContent = "";
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err.textContent = "Enter a valid designated admin email.";
+          return;
+        }
+        if (pwd.length < 8) {
+          err.textContent = "Passcode must be at least 8 characters.";
+          return;
+        }
+        if (email.toLowerCase() !== "admin@nexshield.demo") {
+          err.textContent = "Only the designated preview admin (admin@nexshield.demo) can preview this portal.";
+          showToast("Access restricted to single designated admin.", "warning");
+          return;
+        }
+
+        state.adminSession = { email: email, role: "ADMIN" };
+        document.getElementById("admProfileEmail").value = email;
+        showToast("Entered Admin Dashboard (Frontend Preview).");
+        navigate("admin-workspace");
+        setAdminTab("admin-overview");
+      };
+
+      window.enterGuestDemo = function (tab = "user-tools") {
+        state.userSession = { name: "Guest Demo", email: "guest@demo.local", role: "USER", isGuest: true };
+        logUserActivity("QUICK SCAN", "Entered Quick Scan Guest Demo Mode");
+        navigate("user-workspace");
+        setUserTab(tab);
+      };
+
+      window.enterGuestTool = function (toolId) {
+        enterGuestDemo("user-tools");
+        openToolById(toolId);
+      };
+
+      window.logoutUser = function () {
+        state.userSession = null;
+        showToast("Signed out of User Demo Workspace.");
+        navigate("landing");
+      };
+
+      window.logoutAdmin = function () {
+        state.adminSession = null;
+        showToast("Exited Admin Supervision Preview.");
+        navigate("landing");
+      };
+
+      /* ----------------------------------------------------------------
+         6. USER WORKSPACE TABS & DEMO ENGINE
+         ---------------------------------------------------------------- */
+      const USER_TAB_TITLES = {
+        "user-overview": "Dashboard",
+        "user-tools": "Security Tools Catalogue",
+        "user-history": "Analysis History",
+        "user-activity": "My Activity",
+        "user-assistant": "AI Cyber Assistant",
+        "user-settings": "Settings"
+      };
+
+      window.setUserTab = function (tabId) {
+        state.userTab = tabId;
+        closeWorkspaceSidebars();
+        document.querySelectorAll(".user-subview").forEach(el => el.classList.add("hidden"));
+        const target = document.getElementById("utab-" + tabId);
+        if (target) target.classList.remove("hidden");
+
+        document.querySelectorAll("#userSidebar .sidebar-item[data-utab]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-utab") === tabId);
+        });
+        document.getElementById("userPageTitle").textContent = USER_TAB_TITLES[tabId] || "Dashboard";
+
+        if (tabId === "user-tools") {
+          backToToolCatalog();
+          renderToolCatalog();
+        } else if (tabId === "user-history") {
+          renderHistoryTable();
+        } else if (tabId === "user-activity") {
+          renderUserActivity();
+        } else if (tabId === "user-overview") {
+          syncUserUI();
+        } else if (tabId === "user-assistant") {
+          initAssistantChat();
+        }
+      };
+
+      function syncUserUI() {
+        const user = state.userSession || { name: "Guest Demo", email: "guest@demo.local", role: "USER" };
+        document.getElementById("sidebarUserName").textContent = user.name;
+        document.getElementById("welcomeUserName").textContent = user.name;
+        document.getElementById("setName").value = user.name;
+        document.getElementById("setEmail").value = user.email;
+
+        document.getElementById("userStatTotal").textContent = state.demoHistory.length;
+        document.getElementById("userStatHigh").textContent = state.demoHistory.filter(h => h.risk === "HIGH").length;
+        document.getElementById("userStatActivity").textContent = state.userActivity.length;
+
+        // Quick tools
+        const quickIds = ["scam-detection", "phishing-detection", "upi-fraud", "internship-scam", "fake-banking-website", "scam-recovery"];
+        const quickWrap = document.getElementById("userQuickTools");
+        quickWrap.innerHTML = quickIds.map(id => {
+          const t = TOOLS.find(item => item.id === id);
+          return `
+            <div class="card card-interactive tool-card" onclick="openToolById('${t.id}')">
+              <div>
+                <span class="badge badge-emerald" style="margin-bottom:8px;">${escapeHtml(t.catLabel)}</span>
+                <div style="font-weight:700;font-size:0.95rem;">${escapeHtml(t.name)}</div>
+              </div>
+              <span style="font-size:0.8rem;color:var(--cyan);">Open Tool &rarr;</span>
+            </div>
+          `;
+        }).join("");
+
+        const prev = document.getElementById("userRecentActivityPreview");
+        if (!state.userActivity.length) {
+          prev.innerHTML = `<div style="color:var(--text-muted);font-size:0.88rem;">No demo actions recorded yet in this session.</div>`;
+        } else {
+          prev.innerHTML = state.userActivity.slice(0, 5).map(a => `
+            <div style="padding:10px 12px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);font-size:0.84rem;">
+              <div style="display:flex;justify-content:space-between;gap:8px;">
+                <strong style="color:var(--cyan);">${escapeHtml(a.type)}</strong>
+                <span style="color:var(--text-muted);">${escapeHtml(a.time)}</span>
+              </div>
+              <div style="color:var(--text-secondary);margin-top:3px;">${escapeHtml(a.detail)}</div>
+            </div>
+          `).join("");
+        }
+      }
+
+      function logUserActivity(type, detail) {
+        const now = new Date();
+        const ts = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        state.userActivity.unshift({ type, detail, time: ts });
+      }
+
+      window.filterToolsCategory = function (cat, btn) {
+        state.activeToolFilter = cat;
+        document.querySelectorAll("#toolCategoryTabs .pill-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderToolCatalog();
+      };
+
+      window.renderToolCatalog = function () {
+        const q = (document.getElementById("toolSearchInput").value || "").trim().toLowerCase();
+        const filtered = TOOLS.filter(t => {
+          const catOk = state.activeToolFilter === "all" || t.cat === state.activeToolFilter;
+          const qOk = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.catLabel.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        const grid = document.getElementById("toolsCatalogGrid");
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No matching tools found for "${escapeHtml(q)}".</div>`;
+          return;
+        }
+        grid.innerHTML = filtered.map(t => `
+          <div class="card card-interactive tool-card" onclick="openToolById('${t.id}')">
+            <div>
+              <span class="badge badge-emerald" style="margin-bottom:10px;">${escapeHtml(t.catLabel)}</span>
+              <h3 style="margin:0 0 6px;font-size:1.02rem;">${escapeHtml(t.name)}</h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.85rem;">${escapeHtml(t.desc)}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;">
+              <span class="badge badge-demo">Demo Interface</span>
+              <span style="color:var(--cyan);font-size:0.84rem;font-weight:600;">Launch &rarr;</span>
+            </div>
+          </div>
+        `).join("");
+      };
+
+      window.openToolById = function (toolId) {
+        const tool = TOOLS.find(t => t.id === toolId);
+        if (!tool) return;
+        if (tool.mode === "assistant_redirect") {
+          setUserTab("user-assistant");
+          return;
+        }
+        if (state.userTab !== "user-tools") {
+          setUserTab("user-tools");
+        }
+        state.activeToolId = toolId;
+        document.getElementById("toolsCatalogView").classList.add("hidden");
+        document.getElementById("toolWorkbenchView").classList.remove("hidden");
+
+        document.getElementById("activeToolCategoryBadge").textContent = tool.catLabel;
+        document.getElementById("activeToolTitle").textContent = tool.name;
+        document.getElementById("activeToolDesc").textContent = tool.desc;
+        document.getElementById("activeToolError").textContent = "";
+        document.getElementById("toolResultBody").innerHTML = `
+          <div style="padding:28px 12px;text-align:center;color:var(--text-muted);">
+            Enter details on the left or click <strong>Load Sample Input</strong> to preview a DEMO RESULT.
+          </div>
+        `;
+        renderToolFields(tool);
+      };
+
+      window.backToToolCatalog = function () {
+        state.activeToolId = null;
+        document.getElementById("toolWorkbenchView").classList.add("hidden");
+        document.getElementById("toolsCatalogView").classList.remove("hidden");
+      };
+
+      function renderToolFields(tool) {
+        const wrap = document.getElementById("activeToolFields");
+        switch (tool.mode) {
+          case "url":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfUrl">Website / Short URL</label>
+                <input id="tfUrl" class="input" type="url" placeholder="https://example.com/verify" required />
+              </div>
+            `;
+            break;
+          case "domain":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfUrl">Domain Name</label>
+                <input id="tfUrl" class="input" type="text" placeholder="e.g. g00gle-secure.com" required />
+              </div>
+            `;
+            break;
+          case "email":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfSubject">Email Subject</label>
+                <input id="tfSubject" class="input" type="text" placeholder="e.g. Urgent: Account Verification Required" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfBody">Email Body</label>
+                <textarea id="tfBody" class="input" placeholder="Paste suspicious email content..." required></textarea>
+              </div>
+            `;
+            break;
+          case "email_sender":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfSender">Sender Address (Optional)</label>
+                <input id="tfSender" class="input" type="text" placeholder="e.g. Support <alert@gmail.com>" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfSubject">Email Subject</label>
+                <input id="tfSubject" class="input" type="text" placeholder="Email subject line" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfBody">Email Body</label>
+                <textarea id="tfBody" class="input" placeholder="Paste suspicious email text..." required></textarea>
+              </div>
+            `;
+            break;
+          case "upi":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfUpi">UPI ID / VPA (Optional)</label>
+                <input id="tfUpi" class="input" type="text" placeholder="e.g. prizeclaim@ybl" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfText">Payment Request / Message Details</label>
+                <textarea id="tfText" class="input" placeholder="Describe the UPI collect or payment request..." required></textarea>
+              </div>
+            `;
+            break;
+          case "recruiter":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfRecName">Recruiter Name</label>
+                <input id="tfRecName" class="input" type="text" placeholder="e.g. HR Desk" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfRecEmail">Recruiter Email</label>
+                <input id="tfRecEmail" class="input" type="email" placeholder="hr@company.com" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfRecCompany">Company Name</label>
+                <input id="tfRecCompany" class="input" type="text" placeholder="Company name" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfText">Message / Notes</label>
+                <textarea id="tfText" class="input" placeholder="Describe how the recruiter contacted you..." required></textarea>
+              </div>
+            `;
+            break;
+          case "offer":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfText">Offer Letter Text</label>
+                <textarea id="tfText" class="input" placeholder="Paste offer letter text (redact personal IDs first)..." required></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Optional Offer Letter Preview (Local Browser Only)</label>
+                <label class="dropzone" for="tfFile">
+                  <input id="tfFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" class="hidden" onchange="previewUploadedFile(this, 'tfFilePreview')" />
+                  <div style="font-size:0.86rem;color:var(--text-secondary);">Click to select an image or document for local preview (OCR requires future backend).</div>
+                </label>
+                <div id="tfFilePreview" style="font-size:0.82rem;color:var(--cyan);"></div>
+              </div>
+            `;
+            break;
+          case "certificate":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfCertId">Certificate ID</label>
+                <input id="tfCertId" class="input" type="text" placeholder="e.g. CERT-2026-1042" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfIssuer">Issuing Organization</label>
+                <input id="tfIssuer" class="input" type="text" placeholder="Organization name" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfUrl">Verification Portal URL (Optional)</label>
+                <input id="tfUrl" class="input" type="url" placeholder="https://issuer.example/verify" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Certificate File Preview (Optional)</label>
+                <label class="dropzone" for="tfFile">
+                  <input id="tfFile" type="file" accept=".pdf,.png,.jpg,.jpeg" class="hidden" onchange="previewUploadedFile(this, 'tfFilePreview')" />
+                  <div style="font-size:0.86rem;color:var(--text-secondary);">Select certificate image/PDF to preview file metadata locally.</div>
+                </label>
+                <div id="tfFilePreview" style="font-size:0.82rem;color:var(--cyan);"></div>
+              </div>
+            `;
+            break;
+          case "qr":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label">Upload QR Image (Local Preview)</label>
+                <label class="dropzone" for="tfQrFile">
+                  <input id="tfQrFile" type="file" accept="image/*" class="hidden" onchange="previewQrImage(this)" />
+                  <div style="font-size:0.88rem;color:var(--text-secondary);">Click to upload a QR image for local preview (automatic decoding requires backend/library).</div>
+                </label>
+                <div id="qrImagePreviewWrap" class="hidden" style="text-align:center;margin-top:8px;">
+                  <img id="qrImagePreview" alt="QR preview" style="max-width:180px;border-radius:10px;border:1px solid var(--border);" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfText">QR Decoded Link or Payment String</label>
+                <input id="tfText" class="input" type="text" placeholder="e.g. upi://pay?pa=... or https://..." required />
+              </div>
+            `;
+            break;
+          case "recovery":
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfIncidentType">Incident Type</label>
+                <select id="tfIncidentType" class="input">
+                  <option>UPI / Financial Fraud</option>
+                  <option>OTP / Password Shared</option>
+                  <option>Fake Job / Internship Payment</option>
+                  <option>Remote Access App Installed</option>
+                  <option>Phishing Link Clicked</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfAmount">Approximate Amount Involved (Optional)</label>
+                <input id="tfAmount" class="input" type="text" placeholder="e.g. Rs 2,000" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfText">What Happened?</label>
+                <textarea id="tfText" class="input" placeholder="Describe the incident (do NOT enter passwords, PINs, or full card numbers)..." required></textarea>
+              </div>
+            `;
+            break;
+          case "privacy":
+            wrap.innerHTML = `
+              <div class="demo-banner" style="margin-bottom:12px;">
+                <span><strong>Warning:</strong> Never submit real passwords, OTPs, or Aadhaar/bank numbers. Use masked or dummy sample text.</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tfText">Sample Text to Inspect</label>
+                <textarea id="tfText" class="input" placeholder="Paste sanitized sample text..." required></textarea>
+              </div>
+            `;
+            break;
+          default:
+            wrap.innerHTML = `
+              <div class="field-group">
+                <label class="field-label" for="tfText">Suspicious Content / Message</label>
+                <textarea id="tfText" class="input" placeholder="Paste suspicious text here..." required></textarea>
+              </div>
+            `;
+        }
+      }
+
+      window.previewUploadedFile = function (input, targetId) {
+        const out = document.getElementById(targetId);
+        if (!input.files || !input.files[0]) {
+          out.textContent = "";
+          return;
+        }
+        const f = input.files[0];
+        out.textContent = `Selected locally: ${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB) — Preview only, not uploaded.`;
+      };
+
+      window.previewQrImage = function (input) {
+        const wrap = document.getElementById("qrImagePreviewWrap");
+        const img = document.getElementById("qrImagePreview");
+        if (!input.files || !input.files[0]) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          img.src = ev.target.result;
+          wrap.classList.remove("hidden");
+        };
+        reader.readAsDataURL(input.files[0]);
+      };
+
+      window.loadToolSample = function () {
+        const tool = TOOLS.find(t => t.id === state.activeToolId);
+        if (!tool || !tool.sample) return;
+        const s = tool.sample;
+        if (document.getElementById("tfUrl") && s.url) document.getElementById("tfUrl").value = s.url;
+        if (document.getElementById("tfText") && s.text) document.getElementById("tfText").value = s.text;
+        if (document.getElementById("tfSubject") && s.subject) document.getElementById("tfSubject").value = s.subject;
+        if (document.getElementById("tfBody") && s.body) document.getElementById("tfBody").value = s.body;
+        if (document.getElementById("tfSender") && s.sender) document.getElementById("tfSender").value = s.sender;
+        if (document.getElementById("tfUpi") && s.upi_id) document.getElementById("tfUpi").value = s.upi_id;
+        if (document.getElementById("tfRecName") && s.name) document.getElementById("tfRecName").value = s.name;
+        if (document.getElementById("tfRecEmail") && s.email) document.getElementById("tfRecEmail").value = s.email;
+        if (document.getElementById("tfRecCompany") && s.company) document.getElementById("tfRecCompany").value = s.company;
+        if (document.getElementById("tfCertId") && s.cert_id) document.getElementById("tfCertId").value = s.cert_id;
+        if (document.getElementById("tfIssuer") && s.issuer) document.getElementById("tfIssuer").value = s.issuer;
+        if (document.getElementById("tfAmount") && s.amount) document.getElementById("tfAmount").value = s.amount;
+        showToast("Loaded sample demo input.");
+      };
+
+      window.resetActiveTool = function () {
+        document.getElementById("activeToolForm").reset();
+        document.getElementById("activeToolError").textContent = "";
+        const fp = document.getElementById("tfFilePreview");
+        if (fp) fp.textContent = "";
+        const qr = document.getElementById("qrImagePreviewWrap");
+        if (qr) qr.classList.add("hidden");
+      };
+
+      function collectToolText(tool) {
+        const parts = [];
+        ["tfUrl", "tfSender", "tfSubject", "tfBody", "tfUpi", "tfRecName", "tfRecEmail", "tfRecCompany", "tfCertId", "tfIssuer", "tfIncidentType", "tfAmount", "tfText"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.value.trim()) parts.push(el.value.trim());
+        });
+        return parts.join(" ").trim();
+      }
+
+      function computeClientDemoPreview(tool, combinedText) {
+        const lower = combinedText.toLowerCase();
+        const indicators = [];
+        let points = 0;
+
+        const rules = [
+          [/\b(urgent|immediately|tonight|within\s+\d+|blocked|suspended|last\s+warning|expire)\b/i, "Urgency or account-suspension pressure detected", 24],
+          [/\b(otp|pin|mpin|cvv|password|batao|bhejo)\b/i, "Sensitive OTP, PIN, or password cue found", 32],
+          [/\b(fee|deposit|pay\s+first|pehle|registration|processing|advance|rs\.?\s*\d+|₹\s*\d+)\b/i, "Advance payment or fee demand indicator", 28],
+          [/\b(lottery|jackpot|won|prize|cashback|guaranteed|100%\s+placement|double\s+your\s+money)\b/i, "Unrealistic reward or guarantee claim", 24],
+          [/\b(anydesk|teamviewer|quicksupport|telegram|whatsapp\s+only)\b/i, "Remote-access app or informal chat channel cue", 26],
+          [/(https?:\/\/|www\.|bit\.ly|tinyurl\.com|t\.co|\.xyz|\.top|\.tk|00|sb1|@gmail\.com)/i, "External link, suspicious TLD, free webmail, or lookalike cue", 22]
+        ];
+
+        rules.forEach(([regex, label, weight]) => {
+          if (regex.test(lower)) {
+            indicators.push(label);
+            points += weight;
+          }
+        });
+
+        if (tool.mode === "privacy") {
+          if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(combinedText)) {
+            indicators.push("Email address pattern detected in sample text");
+            points += 20;
+          }
+          if (/(?<!\d)(?:\+91[\s-]?)?[6-9]\d{9}(?!\d)/.test(combinedText)) {
+            indicators.push("Mobile phone number pattern detected in sample text");
+            points += 25;
+          }
+          if (/(?<!\d)(?:\d{4}[\s-]?){2}\d{4}(?!\d)/.test(combinedText)) {
+            indicators.push("12-digit ID-like pattern detected in sample text");
+            points += 35;
+          }
+        }
+
+        const score = Math.min(100, points || 12);
+        const level = score >= 65 ? "HIGH" : score >= 35 ? "MEDIUM" : "LOW";
+
+        const recommendations = tool.mode === "recovery"
+          ? [
+              "Call India's Cyber Crime Helpline 1930 (or report on cybercrime.gov.in) immediately if money was lost.",
+              "Contact your bank or UPI provider to freeze affected cards/accounts and log the UTR reference.",
+              "Change passwords, revoke active sessions, and uninstall any remote-access apps.",
+              "Save screenshots of chats, links, and transaction alerts as evidence."
+            ]
+          : [
+              "Verify the sender or website independently through an official app or typed domain.",
+              "Never share OTPs, UPI PINs, passwords, or pay advance registration/claim fees.",
+              "Treat even LOW demo results cautiously—client-side demo previews cannot guarantee real safety."
+            ];
+
+        return {
+          score,
+          level,
+          indicators: indicators.length ? indicators : ["No sample demo warning cues matched (still not a safety guarantee)."],
+          explanation: `DEMO RESULT: Client-side preview inspection evaluated ${combinedText.length} characters in "${tool.name}" and produced an illustrative ${level} demo risk indicator (${score}/100). No real AI model or backend scan ran.`,
+          recommendations,
+          safetyTips: [
+            "Never act under artificial time pressure.",
+            "Confirm job, scholarship, and bank notices on official websites."
+          ]
+        };
+      }
+
+      window.runActiveToolDemo = function (e) {
+        e.preventDefault();
+        const tool = TOOLS.find(t => t.id === state.activeToolId);
+        if (!tool) return;
+        const err = document.getElementById("activeToolError");
+        err.textContent = "";
+
+        const combined = collectToolText(tool);
+        if (!combined || combined.length < 3) {
+          err.textContent = "Please enter valid content (at least 3 characters) before running the demo preview.";
+          showToast("Input required for demo preview.", "error");
+          return;
+        }
+
+        const btn = document.getElementById("activeToolSubmitBtn");
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> Running Demo Preview...`;
+        document.getElementById("toolResultBody").innerHTML = `
+          <div style="padding:36px 12px;text-align:center;color:var(--text-secondary);">
+            <div class="spinner" style="width:28px;height:28px;margin-bottom:12px;"></div>
+            <div>Preparing client-side DEMO RESULT...</div>
+          </div>
+        `;
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = "Run Demo Analysis";
+          const res = computeClientDemoPreview(tool, combined);
+          renderToolResult(tool, res);
+
+          const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          state.demoHistory.unshift({
+            id: "DEMO-" + (1000 + state.demoHistory.length + 1),
+            toolId: tool.id,
+            toolName: tool.name,
+            risk: res.level,
+            score: res.score,
+            snippet: combined.slice(0, 68) + (combined.length > 68 ? "..." : ""),
+            time: ts
+          });
+          logUserActivity("DEMO ANALYSIS", `${tool.name} -> ${res.level} (${res.score}/100 DEMO RESULT)`);
+          showToast(`${tool.name}: ${res.level} Demo Result ready.`);
+        }, 420);
+      };
+
+      function renderToolResult(tool, res) {
+        const badgeClass = res.level === "HIGH" ? "badge-high" : res.level === "MEDIUM" ? "badge-medium" : "badge-low";
+        const barColor = res.level === "HIGH" ? "#EF4444" : res.level === "MEDIUM" ? "#F59E0B" : "#10C995";
+        document.getElementById("toolResultBody").innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">DEMO RISK LEVEL</div>
+              <span class="badge ${badgeClass}" style="font-size:0.9rem;padding:6px 14px;margin-top:4px;">${res.level} RISK</span>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.78rem;color:var(--text-muted);">DEMO INDICATOR SCORE</div>
+              <div class="mono" style="font-size:1.55rem;font-weight:700;color:${barColor};">${res.score}/100</div>
+            </div>
+          </div>
+
+          <div class="risk-meter-track">
+            <div class="risk-meter-fill" style="width:${res.score}%;background:${barColor};"></div>
+          </div>
+
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin:12px 0;">${escapeHtml(res.explanation)}</p>
+
+          <div style="margin-bottom:12px;">
+            <strong style="font-size:0.85rem;color:var(--cyan);">Suspicious Indicators (Demo Preview)</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:0.85rem;color:var(--text-primary);display:flex;flex-direction:column;gap:4px;">
+              ${res.indicators.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <strong style="font-size:0.85rem;color:var(--emerald);">Recommended Actions</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:0.85rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">
+              ${res.recommendations.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div style="padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:0.78rem;color:#FDE68A;">
+            <strong>DEMO RESULT NOTICE:</strong> Illustrative frontend preview only—not an actual AI verdict or safety guarantee.
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------
+         7. HISTORY, ACTIVITY, CYBER ASSISTANT & SETTINGS
+         ---------------------------------------------------------------- */
+      window.renderHistoryTable = function () {
+        const select = document.getElementById("historyToolFilter");
+        if (select.options.length <= 1) {
+          TOOLS.forEach(t => {
+            const opt = document.createElement("option");
+            opt.value = t.name;
+            opt.textContent = t.name;
+            select.appendChild(opt);
+          });
+        }
+        const q = (document.getElementById("historySearch").value || "").toLowerCase();
+        const toolFilter = select.value;
+        const riskFilter = document.getElementById("historyRiskFilter").value;
+
+        const filtered = state.demoHistory.filter(item => {
+          const qOk = !q || item.toolName.toLowerCase().includes(q) || item.snippet.toLowerCase().includes(q);
+          const tOk = toolFilter === "all" || item.toolName === toolFilter;
+          const rOk = riskFilter === "all" || item.risk === riskFilter;
+          return qOk && tOk && rOk;
+        });
+
+        const wrap = document.getElementById("historyTableWrap");
+        if (!filtered.length) {
+          wrap.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-muted);">No session demo history matches your filter. Run a tool from Security Tools to populate temporary demo records.</div>`;
+          return;
+        }
+        wrap.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Tool</th><th>Sample Input Preview</th><th>Demo Risk</th><th>Time</th></tr>
+              </thead>
+              <tbody>
+                ${filtered.map(h => `
+                  <tr>
+                    <td class="mono">${escapeHtml(h.id)}</td>
+                    <td><strong>${escapeHtml(h.toolName)}</strong></td>
+                    <td style="color:var(--text-secondary);">${escapeHtml(h.snippet)}</td>
+                    <td><span class="badge badge-${h.risk.toLowerCase()}">${h.risk} (${h.score})</span></td>
+                    <td style="color:var(--text-muted);">${escapeHtml(h.time)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      window.clearDemoHistory = function () {
+        state.demoHistory = [];
+        renderHistoryTable();
+        showToast("Cleared temporary browser session history.");
+      };
+
+      function renderUserActivity() {
+        const wrap = document.getElementById("userActivityList");
+        if (!state.userActivity.length) {
+          wrap.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);">No activity recorded in this browser session yet.</div>`;
+          return;
+        }
+        wrap.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Action</th><th>Details (Demo Session)</th></tr></thead>
+              <tbody>
+                ${state.userActivity.map(a => `
+                  <tr>
+                    <td class="mono">${escapeHtml(a.time)}</td>
+                    <td><span class="badge badge-info">${escapeHtml(a.type)}</span></td>
+                    <td>${escapeHtml(a.detail)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      let assistantInitialized = false;
+      function initAssistantChat() {
+        if (assistantInitialized) return;
+        assistantInitialized = true;
+        appendChatBubble("bot", "Hello! I am the NexShield Demo Cyber Safety Assistant. Ask about phishing links, OTP requests, UPI scams, fake jobs, or digital privacy. Note: This is a frontend guidance preview—never assume suspicious content is safe just because no warning signs appeared.");
+      }
+
+      function appendChatBubble(role, text) {
+        const box = document.getElementById("chatMessages");
+        const div = document.createElement("div");
+        div.className = "chat-bubble " + (role === "user" ? "chat-user" : "chat-bot");
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function generateAssistantReply(q) {
+        const s = q.toLowerCase();
+        if (s.includes("safe") || s.includes("guarantee") || s.includes("no warning")) {
+          return "Important: Even when a tool finds no warning signs, that does NOT guarantee content is safe. Always verify links, senders, and offers directly via official websites or helplines.";
+        }
+        if (s.includes("phish") || s.includes("link") || s.includes("url")) {
+          return "To spot phishing links: inspect the exact domain before the first '/', watch for misspellings (like g00gle or sb1), avoid clicking links in urgent messages, and type official URLs manually.";
+        }
+        if (s.includes("otp") || s.includes("refund") || s.includes("upi") || s.includes("pin")) {
+          return "Never share an OTP or enter your UPI PIN/scan a QR code to receive money or a refund. PINs and OTPs are only used to authorize outgoing payments or account access.";
+        }
+        if (s.includes("job") || s.includes("intern") || s.includes("offer") || s.includes("salary")) {
+          return "Legitimate employers do not charge registration, training, or deposit fees to hire candidates. Confirm the recruiter's corporate domain email and verify the listing on the official company careers page.";
+        }
+        if (s.includes("password") || s.includes("privacy")) {
+          return "Use unique 12+ character passphrases, enable app-based 2FA/MFA, and avoid sharing Aadhaar, PAN, phone numbers, or bank details in public chats or unverified forms.";
+        }
+        return "Demo Guidance: Pause before acting on urgent requests, never pay upfront fees to claim rewards or jobs, protect OTPs/passwords, and verify organizations independently through official channels.";
+      }
+
+      window.askPresetAssistant = function (text) {
+        document.getElementById("chatInput").value = text;
+        sendAssistantMessage({ preventDefault: () => {} });
+      };
+
+      window.sendAssistantMessage = function (e) {
+        e.preventDefault();
+        const input = document.getElementById("chatInput");
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+        appendChatBubble("user", q);
+        logUserActivity("ASSISTANT QUERY", "Asked Cyber Safety Assistant (Demo)");
+        setTimeout(() => appendChatBubble("bot", generateAssistantReply(q)), 250);
+      };
+
+      window.applyThemePreview = function (val) {
+        if (val === "teal") {
+          document.documentElement.style.setProperty("--emerald", "#14B8A6");
+          document.documentElement.style.setProperty("--cyan", "#5EEAD4");
+        } else {
+          document.documentElement.style.setProperty("--emerald", "#10C995");
+          document.documentElement.style.setProperty("--cyan", "#45E6D0");
+        }
+      };
+
+      window.saveUserSettingsPreview = function () {
+        const newName = document.getElementById("setName").value.trim();
+        const newEmail = document.getElementById("setEmail").value.trim();
+        state.notificationsEnabled = document.getElementById("setNotif").checked;
+        if (state.userSession && newName) state.userSession.name = newName;
+        if (state.userSession && newEmail) state.userSession.email = newEmail;
+        syncUserUI();
+        showToast("Preview settings updated for this browser session only (not persisted to backend).");
+      };
+
+      /* ----------------------------------------------------------------
+         8. DESIGNATED ADMIN DASHBOARD CONTROLLER (DEMO DATA ONLY)
+         ---------------------------------------------------------------- */
+      const ADMIN_TAB_TITLES = {
+        "admin-overview": "Admin Overview",
+        "admin-users": "User Management",
+        "admin-activity": "User Activity Monitoring",
+        "admin-analytics": "Threat Analytics",
+        "admin-reports": "Security Reports",
+        "admin-settings": "Platform Settings",
+        "admin-profile": "Admin Profile"
+      };
+
+      window.setAdminTab = function (tabId) {
+        state.adminTab = tabId;
+        closeWorkspaceSidebars();
+        document.querySelectorAll(".admin-subview").forEach(el => el.classList.add("hidden"));
+        const target = document.getElementById("atab-" + tabId);
+        if (target) target.classList.remove("hidden");
+
+        document.querySelectorAll("#adminSidebar .sidebar-item[data-atab]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-atab") === tabId);
+        });
+        document.getElementById("adminPageTitle").textContent = ADMIN_TAB_TITLES[tabId] || "Admin Overview";
+
+        if (tabId === "admin-overview") syncAdminUI();
+        if (tabId === "admin-users") renderAdminUsers();
+        if (tabId === "admin-activity") renderAdminActivity();
+        if (tabId === "admin-analytics") renderAdminCharts();
+        if (tabId === "admin-reports") renderAdminReports();
+      };
+
+      function syncAdminUI() {
+        document.getElementById("admKpiUsers").textContent = state.adminDemoUsers.length;
+        const ovWrap = document.getElementById("adminOverviewActivity");
+        ovWrap.innerHTML = state.adminDemoActivity.slice(0, 5).map(a => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);margin-bottom:8px;font-size:0.84rem;">
+            <div>
+              <strong>${escapeHtml(a.user)}</strong> &middot; <span style="color:var(--text-secondary);">${escapeHtml(a.detail)}</span>
+              <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(a.time)} &bull; ${escapeHtml(a.type)}</div>
+            </div>
+            <span class="badge badge-${a.risk.toLowerCase()}">${a.risk}</span>
+          </div>
+        `).join("");
+      }
+
+      window.renderAdminUsers = function () {
+        const q = (document.getElementById("adminUserSearch").value || "").toLowerCase();
+        const st = document.getElementById("adminUserFilter").value;
+        const rows = state.adminDemoUsers.filter(u => {
+          const qOk = !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
+          const sOk = st === "all" || u.status === st;
+          return qOk && sOk;
+        });
+
+        document.getElementById("adminUsersTableBody").innerHTML = rows.map(u => `
+          <tr>
+            <td><strong>${escapeHtml(u.name)}</strong></td>
+            <td class="mono" style="font-size:0.82rem;">${escapeHtml(u.email)}</td>
+            <td><span class="badge ${u.role === "ADMIN" ? "badge-info" : "badge-emerald"}">${u.role}</span></td>
+            <td><span class="badge ${u.status === "Active" ? "badge-low" : "badge-medium"}">${u.status}</span></td>
+            <td class="mono">${escapeHtml(u.registered)}</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="previewDemoUser(${u.id})">View</button>
+              ${u.role !== "ADMIN" ? `<button class="btn btn-ghost btn-sm" onclick="toggleDemoUserStatus(${u.id})">${u.status === "Active" ? "Deactivate" : "Activate"}</button>` : `<span style="font-size:0.76rem;color:var(--text-muted);">Protected</span>`}
+            </td>
+          </tr>
+        `).join("");
+      };
+
+      window.previewDemoUser = function (userId) {
+        const u = state.adminDemoUsers.find(x => x.id === userId);
+        if (!u) return;
+        openModal(
+          "User Detail Preview (DEMO DATA)",
+          `<div style="display:grid;gap:10px;font-size:0.9rem;">
+            <div><strong>Name:</strong> ${escapeHtml(u.name)}</div>
+            <div><strong>Email:</strong> ${escapeHtml(u.email)}</div>
+            <div><strong>Assigned Role:</strong> <span class="badge ${u.role === "ADMIN" ? "badge-info" : "badge-emerald"}">${u.role}</span></div>
+            <div><strong>Status:</strong> ${escapeHtml(u.status)}</div>
+            <div><strong>Registered:</strong> ${escapeHtml(u.registered)}</div>
+            <div><strong>Demo Analyses Count:</strong> ${u.scans}</div>
+            <div style="color:var(--text-muted);font-size:0.83rem;">${escapeHtml(u.note)} Role modification is disabled in the standalone frontend.</div>
+          </div>`
+        );
+      };
+
+      window.toggleDemoUserStatus = function (userId) {
+        const u = state.adminDemoUsers.find(x => x.id === userId);
+        if (!u || u.role === "ADMIN") return;
+        u.status = u.status === "Active" ? "Inactive" : "Active";
+        renderAdminUsers();
+        showToast(`Demo preview: ${u.name} status set to ${u.status}.`);
+      };
+
+      window.renderAdminActivity = function () {
+        const q = (document.getElementById("adminActSearch").value || "").toLowerCase();
+        const typeFilter = document.getElementById("adminActFilter").value;
+        const rows = state.adminDemoActivity.filter(a => {
+          const qOk = !q || a.user.toLowerCase().includes(q) || a.detail.toLowerCase().includes(q);
+          const tOk = typeFilter === "all" || a.type === typeFilter;
+          return qOk && tOk;
+        });
+
+        document.getElementById("adminActivityTableBody").innerHTML = rows.map(a => `
+          <tr>
+            <td class="mono">${escapeHtml(a.time)}</td>
+            <td><strong>${escapeHtml(a.user)}</strong></td>
+            <td><span class="badge badge-info">${escapeHtml(a.type)}</span></td>
+            <td style="color:var(--text-secondary);">${escapeHtml(a.detail)}</td>
+            <td><span class="badge badge-${a.risk.toLowerCase()}">${a.risk}</span></td>
+          </tr>
+        `).join("");
+      };
+
+      function renderAdminCharts() {
+        // 1. Risk Distribution Donut SVG (DEMO DATA)
+        const total = 48;
+        const slices = [
+          { label: "HIGH (19)", pct: 19 / total, color: "#EF4444" },
+          { label: "MEDIUM (17)", pct: 17 / total, color: "#F59E0B" },
+          { label: "LOW (12)", pct: 12 / total, color: "#10C995" }
+        ];
+        const r = 56;
+        const c = 2 * Math.PI * r;
+        let offset = 0;
+        const circles = slices.map(s => {
+          const len = s.pct * c;
+          const el = `<circle cx="80" cy="80" r="${r}" fill="transparent" stroke="${s.color}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(c - len).toFixed(2)}" stroke-dashoffset="-${offset.toFixed(2)}" transform="rotate(-90 80 80)"/>`;
+          offset += len;
+          return el;
+        }).join("");
+
+        document.getElementById("chartRiskDistribution").innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:16px;padding:10px 0;">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              ${circles}
+              <text x="80" y="76" text-anchor="middle" fill="#F8FAFC" font-size="22" font-weight="800">48</text>
+              <text x="80" y="96" text-anchor="middle" fill="#94A3B8" font-size="10">DEMO TOTAL</text>
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:0.88rem;">
+              ${slices.map(s => `<div style="display:flex;align-items:center;gap:8px;"><span style="width:11px;height:11px;border-radius:3px;background:${s.color};"></span><span>${s.label}</span></div>`).join("")}
+            </div>
+          </div>
+        `;
+
+        // 2. Weekly Trends SVG Line/Area Chart (DEMO DATA)
+        const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const vals = [5, 8, 6, 11, 9, 4, 5];
+        const pts = vals.map((v, idx) => `${26 + idx * 54},${150 - v * 10}`).join(" ");
+        const areaPts = `26,150 ${pts} ${26 + 6 * 54},150`;
+        document.getElementById("chartTrends").innerHTML = `
+          <svg viewBox="0 0 380 185" width="100%" height="205">
+            <defs>
+              <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10C995" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#10C995" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="20" y1="150" x2="360" y2="150" stroke="rgba(148,163,184,0.2)"/>
+            <polygon points="${areaPts}" fill="url(#trendFill)"/>
+            <polyline points="${pts}" fill="none" stroke="#45E6D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            ${vals.map((v, idx) => `
+              <circle cx="${26 + idx * 54}" cy="${150 - v * 10}" r="4.5" fill="#10C995" stroke="#030817" stroke-width="2"/>
+              <text x="${26 + idx * 54}" y="170" text-anchor="middle" fill="#94A3B8" font-size="11">${days[idx]}</text>
+            `).join("")}
+          </svg>
+        `;
+
+        // 3. Tool Usage Horizontal Bars (DEMO DATA)
+        const toolsUsage = [
+          { name: "Phishing URL", val: 14 },
+          { name: "UPI Fraud", val: 11 },
+          { name: "Internship Scam", val: 9 },
+          { name: "SMS Fraud", val: 8 },
+          { name: "Email Analysis", val: 6 }
+        ];
+        document.getElementById("chartToolUsage").innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px;">
+            ${toolsUsage.map(u => `
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:4px;">
+                  <span>${u.name}</span><span class="mono" style="color:var(--cyan);">${u.val}</span>
+                </div>
+                <div class="risk-meter-track" style="margin:0;height:8px;">
+                  <div class="risk-meter-fill" style="width:${(u.val / 16) * 100}%;background:var(--gradient-brand);"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // 4. Threat Categories Vertical Bars (DEMO DATA)
+        const cats = [
+          { name: "Scam/Msg", val: 21, color: "#10C995" },
+          { name: "Domain/URL", val: 13, color: "#45E6D0" },
+          { name: "Job/Edu", val: 10, color: "#38BDF8" },
+          { name: "Privacy", val: 4, color: "#F59E0B" }
+        ];
+        document.getElementById("chartThreatCategories").innerHTML = `
+          <svg viewBox="0 0 360 190" width="100%" height="205">
+            <line x1="20" y1="150" x2="340" y2="150" stroke="rgba(148,163,184,0.2)"/>
+            ${cats.map((item, idx) => {
+              const h = item.val * 5.2;
+              const x = 44 + idx * 78;
+              return `
+                <rect x="${x}" y="${150 - h}" width="42" height="${h}" rx="6" fill="${item.color}" opacity="0.88"/>
+                <text x="${x + 21}" y="${142 - h}" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">${item.val}</text>
+                <text x="${x + 21}" y="170" text-anchor="middle" fill="#94A3B8" font-size="11">${item.name}</text>
+              `;
+            }).join("")}
+          </svg>
+        `;
+      }
+
+      window.renderAdminReports = function () {
+        document.getElementById("adminReportsTableBody").innerHTML = state.adminDemoReports.map(r => `
+          <tr>
+            <td class="mono">${escapeHtml(r.id)}</td>
+            <td><strong>${escapeHtml(r.title)}</strong></td>
+            <td>${escapeHtml(r.type)}</td>
+            <td class="mono">${escapeHtml(r.date)}</td>
+            <td><span class="badge badge-${r.risk.toLowerCase()}">${r.risk}</span></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="previewAdminReport('${r.id}')">Preview</button></td>
+          </tr>
+        `).join("");
+      };
+
+      window.previewAdminReport = function (repId) {
+        const rep = state.adminDemoReports.find(r => r.id === repId);
+        if (!rep) return;
+        openModal(
+          `${rep.id} — ${rep.title}`,
+          `<span class="badge badge-demo" style="margin-bottom:12px;">DEMO REPORT PREVIEW</span>
+           <p style="color:var(--text-secondary);margin:8px 0;">${escapeHtml(rep.summary)}</p>
+           <div style="font-size:0.84rem;color:var(--text-muted);">
+             <strong>Type:</strong> ${escapeHtml(rep.type)} &bull; <strong>Created:</strong> ${escapeHtml(rep.date)} &bull; <strong>Risk:</strong> ${escapeHtml(rep.risk)}
+           </div>`
+        );
+      };
+
+      // Initialize default view
+      navigate("landing");
+    })();
+  </script>
+</body>
+</html>
