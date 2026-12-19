@@ -1,0 +1,7 @@
+Flask
+flask-cors
+itsdangerous
+Werkzeug
+boto3
+botocore
+apig-wsgi
