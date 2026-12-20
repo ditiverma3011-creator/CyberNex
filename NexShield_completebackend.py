@@ -3045,6 +3045,18 @@ def api_info():
     )
 
 
+@app.route("/assets/nexshield-logo.png", methods=["GET"])
+def serve_nexshield_logo():
+    for candidate in (
+        BASE_DIR / "assets" / "nexshield-logo.png",
+        BASE_DIR.parent / "NexShield Frontend" / "assets" / "nexshield-logo.png",
+        BASE_DIR.parent / "NexShield Frontend" / "assests" / "nexshield-logo.png",
+    ):
+        if candidate.is_file():
+            return send_file(str(candidate), mimetype="image/png")
+    return jsonify({"success": False, "error": "Logo image not found."}), 404
+
+
 @app.route("/", methods=["GET"])
 @app.route("/app", methods=["GET"])
 def home():

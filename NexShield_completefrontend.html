@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NexShield — Detect. Explain. Protect.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
   <style>
     /* ================================================================
        1. DESIGN TOKENS & BASE RESET
@@ -43,7 +46,9 @@
       --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -75,7 +80,10 @@
       text-decoration: none;
     }
 
-    button, input, textarea, select {
+    button,
+    input,
+    textarea,
+    select {
       font-family: inherit;
       color: inherit;
     }
@@ -269,7 +277,9 @@
       justify-content: space-between;
     }
 
-    .input, textarea.input, select.input {
+    .input,
+    textarea.input,
+    select.input {
       width: 100%;
       padding: 11px 14px;
       border-radius: var(--radius-md);
@@ -376,6 +386,15 @@
       margin-top: -2px;
     }
 
+    .brand-logo {
+      display: block;
+      height: 58px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -454,8 +473,17 @@
     }
 
     @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.35);
+        opacity: 0.65;
+      }
     }
 
     .hero h1 {
@@ -541,11 +569,38 @@
       opacity: 0.85;
     }
 
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spinReverse {
+      from {
+        transform: rotate(360deg);
+      }
+
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
     @keyframes scanSweep {
-      0%, 100% { top: 20%; opacity: 0.2; }
-      50% { top: 78%; opacity: 0.95; }
+
+      0%,
+      100% {
+        top: 20%;
+        opacity: 0.2;
+      }
+
+      50% {
+        top: 78%;
+        opacity: 0.95;
+      }
     }
 
     .shield-core {
@@ -575,13 +630,33 @@
       animation: floatY 4.5s ease-in-out infinite;
     }
 
-    .chip-1 { top: 14%; left: 7%; }
-    .chip-2 { bottom: 16%; right: 7%; animation-delay: 1.5s; }
-    .chip-3 { top: 18%; right: 8%; animation-delay: 0.8s; }
+    .chip-1 {
+      top: 14%;
+      left: 7%;
+    }
+
+    .chip-2 {
+      bottom: 16%;
+      right: 7%;
+      animation-delay: 1.5s;
+    }
+
+    .chip-3 {
+      top: 18%;
+      right: 8%;
+      animation-delay: 0.8s;
+    }
 
     @keyframes floatY {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
     }
 
     .section {
@@ -908,7 +983,8 @@
       transition: all var(--transition);
     }
 
-    .pill-tab.active, .pill-tab:hover {
+    .pill-tab.active,
+    .pill-tab:hover {
       border-color: var(--emerald);
       color: var(--cyan);
       background: rgba(16, 201, 149, 0.1);
@@ -959,7 +1035,8 @@
       font-size: 0.88rem;
     }
 
-    th, td {
+    th,
+    td {
       text-align: left;
       padding: 12px 10px;
       border-bottom: 1px solid var(--border);
@@ -1088,12 +1165,24 @@
       animation: slideUp 0.25s ease;
     }
 
-    .toast.error { border-color: rgba(239, 68, 68, 0.55); }
-    .toast.warning { border-color: rgba(245, 158, 11, 0.55); }
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .toast.warning {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
 
     @keyframes slideUp {
-      from { transform: translateY(12px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      from {
+        transform: translateY(12px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
 
     /* ================================================================
@@ -1106,18 +1195,29 @@
     }
 
     @media (max-width: 1024px) {
-      .hero-grid, .privacy-box, .workbench-grid, .charts-grid, .responsive-2col {
+
+      .hero-grid,
+      .privacy-box,
+      .workbench-grid,
+      .charts-grid,
+      .responsive-2col {
         grid-template-columns: 1fr;
       }
-      .stats-grid, .features-grid, .steps-grid {
+
+      .stats-grid,
+      .features-grid,
+      .steps-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
       .footer-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
       .workspace-shell {
         grid-template-columns: 1fr;
       }
+
       .sidebar {
         position: fixed;
         left: -280px;
@@ -1126,31 +1226,47 @@
         z-index: 80;
         transition: left var(--transition);
       }
+
       .sidebar.open {
         left: 0;
       }
+
       .sidebar-mobile-toggle {
         display: inline-flex;
       }
     }
 
     @media (max-width: 768px) {
-      .nav-links, .nav-actions {
+
+      .nav-links,
+      .nav-actions {
         display: none;
       }
+
+      .brand-logo {
+        height: 48px;
+      }
+
       .mobile-menu-btn {
         display: inline-flex;
       }
-      .stats-grid, .features-grid, .steps-grid, .footer-grid {
+
+      .stats-grid,
+      .features-grid,
+      .steps-grid,
+      .footer-grid {
         grid-template-columns: 1fr;
       }
-      .workspace-content, .topbar {
+
+      .workspace-content,
+      .topbar {
         padding-left: 16px;
         padding-right: 16px;
       }
     }
   </style>
 </head>
+
 <body>
   <!-- Toast Notifications -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
@@ -1173,16 +1289,8 @@
     <header class="navbar">
       <div class="container nav-inner">
         <div class="brand" onclick="scrollToTop()">
-          <div class="brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4" stroke="#45E6D0"/>
-            </svg>
-          </div>
-          <div>
-            NexShield
-            <span class="brand-tag">Detect. Explain. Protect.</span>
-          </div>
+          <img src="assets/nexshield-logo.png" alt="NexShield — Detect. Explain. Protect."
+            class="brand-logo" />
         </div>
 
         <nav class="nav-links" aria-label="Main navigation">
@@ -1199,7 +1307,9 @@
 
         <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
       </div>
@@ -1209,8 +1319,10 @@
         <a href="#how-it-works" onclick="closeMobileNav()">How It Works</a>
         <a href="#about" onclick="closeMobileNav()">About</a>
         <div style="display:flex;gap:10px;padding-top:8px;">
-          <button class="btn btn-secondary" style="flex:1" onclick="closeMobileNav();navigate('auth-login')">Sign In</button>
-          <button class="btn btn-primary" style="flex:1" onclick="closeMobileNav();navigate('auth-register')">Get Started</button>
+          <button class="btn btn-secondary" style="flex:1" onclick="closeMobileNav();navigate('auth-login')">Sign
+            In</button>
+          <button class="btn btn-primary" style="flex:1" onclick="closeMobileNav();navigate('auth-register')">Get
+            Started</button>
         </div>
       </div>
     </header>
@@ -1226,7 +1338,8 @@
             </div>
             <h1>Stop Scams <span class="gradient-text">Before They Stop You</span></h1>
             <p class="lead">
-              NexShield helps you identify suspicious messages, phishing links, fraudulent emails and digital threats with intelligent cybersecurity analysis.
+              NexShield helps you identify suspicious messages, phishing links, fraudulent emails and digital threats
+              with intelligent cybersecurity analysis.
             </p>
             <div class="hero-ctas">
               <button class="btn btn-primary" onclick="navigate('auth-login')">Start Scanning</button>
@@ -1260,13 +1373,16 @@
               <svg width="144" height="164" viewBox="0 0 120 140" fill="none">
                 <defs>
                   <linearGradient id="shieldGrad" x1="15" y1="10" x2="105" y2="128" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#10C995"/>
-                    <stop offset="100%" stop-color="#45E6D0"/>
+                    <stop offset="0%" stop-color="#10C995" />
+                    <stop offset="100%" stop-color="#45E6D0" />
                   </linearGradient>
                 </defs>
-                <path d="M60 8L14 26V64C14 96 34 119 60 132C86 119 106 96 106 64V26L60 8Z" fill="rgba(11,20,37,0.9)" stroke="url(#shieldGrad)" stroke-width="3"/>
-                <path d="M60 22L26 35V63C26 88 41 106 60 116C79 106 94 88 94 63V35L60 22Z" fill="rgba(16,201,149,0.08)" stroke="rgba(69,230,208,0.35)" stroke-width="1.4"/>
-                <path d="M44 68L55 79L78 54" stroke="url(#shieldGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M60 8L14 26V64C14 96 34 119 60 132C86 119 106 96 106 64V26L60 8Z" fill="rgba(11,20,37,0.9)"
+                  stroke="url(#shieldGrad)" stroke-width="3" />
+                <path d="M60 22L26 35V63C26 88 41 106 60 116C79 106 94 88 94 63V35L60 22Z" fill="rgba(16,201,149,0.08)"
+                  stroke="rgba(69,230,208,0.35)" stroke-width="1.4" />
+                <path d="M44 68L55 79L78 54" stroke="url(#shieldGrad)" stroke-width="5.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </div>
           </div>
@@ -1281,19 +1397,22 @@
               <span class="badge badge-demo">Illustrative Platform Scope</span>
               <div class="stat-value gradient-text">34 Tools</div>
               <div style="font-weight:600;margin-bottom:4px;">Dedicated Threat Workflows</div>
-              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Covers SMS, WhatsApp, UPI, phishing links, fake jobs, student scams, and domain lookalikes.</p>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Covers SMS, WhatsApp, UPI, phishing
+                links, fake jobs, student scams, and domain lookalikes.</p>
             </div>
             <div class="card stat-card">
               <span class="badge badge-demo">Demo Risk Scale</span>
               <div class="stat-value gradient-text">LOW / MED / HIGH</div>
               <div style="font-weight:600;margin-bottom:4px;">Transparent Risk Explanation</div>
-              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Every demo result highlights suspicious indicators, safety steps, and clear non-guarantee notices.</p>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Every demo result highlights suspicious
+                indicators, safety steps, and clear non-guarantee notices.</p>
             </div>
             <div class="card stat-card">
               <span class="badge badge-emerald">Backend Connected</span>
               <div class="stat-value gradient-text">Live API</div>
               <div style="font-weight:600;margin-bottom:4px;">Real-Time Threat Analysis</div>
-              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Connected directly to the NexShield Flask backend with persistent history and role-based supervision.</p>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Connected directly to the NexShield
+                Flask backend with persistent history and role-based supervision.</p>
             </div>
           </div>
         </div>
@@ -1305,50 +1424,82 @@
           <div class="section-header">
             <span class="badge badge-emerald">Core Capabilities</span>
             <h2>One Platform. <span class="gradient-text">Every Threat Covered.</span></h2>
-            <p>Explore specialized interfaces for messages, URLs, emails, QR previews, guided safety assistance, and structured threat indicators.</p>
+            <p>Explore specialized interfaces for messages, URLs, emails, QR previews, guided safety assistance, and
+              structured threat indicators.</p>
           </div>
           <div class="features-grid">
             <div class="card card-interactive" onclick="enterGuestTool('phishing-detection')" style="cursor:pointer;">
               <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
               </div>
               <h3 style="margin:0 0 8px;font-size:1.1rem;">URL Scanner</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Inspect suspicious links, shortened URLs, fake banking pages, and lookalike domains without opening them.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Inspect suspicious links, shortened
+                URLs, fake banking pages, and lookalike domains without opening them.</p>
             </div>
             <div class="card card-interactive" onclick="enterGuestTool('scam-detection')" style="cursor:pointer;">
               <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
               </div>
               <h3 style="margin:0 0 8px;font-size:1.1rem;">Message Scanner</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Evaluate SMS, WhatsApp, delivery, lottery, OTP, loan, investment, and UPI payment fraud messages.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Evaluate SMS, WhatsApp, delivery,
+                lottery, OTP, loan, investment, and UPI payment fraud messages.</p>
             </div>
             <div class="card card-interactive" onclick="enterGuestTool('email-analysis')" style="cursor:pointer;">
               <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
               </div>
               <h3 style="margin:0 0 8px;font-size:1.1rem;">Email Scanner</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Review suspicious email subjects, urgent account lock warnings, and impersonation cues.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Review suspicious email subjects, urgent
+                account lock warnings, and impersonation cues.</p>
             </div>
             <div class="card card-interactive" onclick="enterGuestTool('qr-scanner')" style="cursor:pointer;">
               <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                  <path d="M14 14h3v3h-3z" />
+                  <path d="M18 18h3v3h-3z" />
+                </svg>
               </div>
               <h3 style="margin:0 0 8px;font-size:1.1rem;">QR Code Scanner</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Preview QR code images safely and inspect embedded payment or URL payloads before scanning on a phone.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Preview QR code images safely and
+                inspect embedded payment or URL payloads before scanning on a phone.</p>
             </div>
             <div class="card card-interactive" onclick="enterGuestDemo('user-assistant')" style="cursor:pointer;">
               <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 8V4H8" />
+                  <rect width="16" height="12" x="4" y="8" rx="2" />
+                  <path d="M2 14h2" />
+                  <path d="M20 14h2" />
+                  <path d="M15 13v2" />
+                  <path d="M9 13v2" />
+                </svg>
               </div>
               <h3 style="margin:0 0 8px;font-size:1.1rem;">AI Cyber Assistant</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Interactive cyber hygiene assistant explaining phishing, OTP safety, password practices, and scam recovery.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Interactive cyber hygiene assistant
+                explaining phishing, OTP safety, password practices, and scam recovery.</p>
             </div>
             <div class="card card-interactive" onclick="enterGuestTool('scam-recovery')" style="cursor:pointer;">
               <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 8v4" />
+                  <path d="M12 16h.01" />
+                </svg>
               </div>
               <h3 style="margin:0 0 8px;font-size:1.1rem;">Threat Intelligence</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Job, internship, scholarship, recruiter, certificate, and post-fraud recovery guidance in one place.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Job, internship, scholarship, recruiter,
+                certificate, and post-fraud recovery guidance in one place.</p>
             </div>
           </div>
         </div>
@@ -1366,17 +1517,20 @@
             <div class="card step-card">
               <span class="step-num">STEP 01</span>
               <h3 style="margin:0 0 8px;">1. Paste &amp; Scan</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Choose a dedicated tool and paste the suspicious message, link, email, offer letter, or domain.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Choose a dedicated tool and paste the
+                suspicious message, link, email, offer letter, or domain.</p>
             </div>
             <div class="card step-card">
               <span class="step-num">STEP 02</span>
               <h3 style="margin:0 0 8px;">2. Pattern Analysis</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">In this standalone preview, transparent client-side rules inspect urgency cues, fee demands, and link indicators.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">In this standalone preview, transparent
+                client-side rules inspect urgency cues, fee demands, and link indicators.</p>
             </div>
             <div class="card step-card">
               <span class="step-num">STEP 03</span>
               <h3 style="margin:0 0 8px;">3. Get Evidence</h3>
-              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Review a clear HIGH / MEDIUM / LOW demo risk assessment, highlighted warning signs, and recommended safety actions.</p>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">Review a clear HIGH / MEDIUM / LOW demo
+                risk assessment, highlighted warning signs, and recommended safety actions.</p>
             </div>
           </div>
         </div>
@@ -1390,15 +1544,18 @@
               <span class="badge badge-emerald" style="margin-bottom:12px;">User Safety Notice</span>
               <h2 style="margin:0 0 12px;font-size:2rem;">Privacy First. <span class="gradient-text">Always.</span></h2>
               <p style="color:var(--text-secondary);margin:0 0 14px;">
-                Never submit real passwords, OTPs, PINs, CVVs, full Aadhaar numbers, or private bank account details into any web form—including security demos.
+                Never submit real passwords, OTPs, PINs, CVVs, full Aadhaar numbers, or private bank account details
+                into any web form—including security demos.
               </p>
               <p style="color:var(--text-muted);font-size:0.88rem;margin:0;">
-                Important transparency notice: This standalone frontend runs entirely in your browser session using temporary demo data. No backend database or cloud storage is connected here.
+                Important transparency notice: This standalone frontend runs entirely in your browser session using
+                temporary demo data. No backend database or cloud storage is connected here.
               </p>
             </div>
             <div class="card" style="background:rgba(6,13,28,0.85);padding:18px;">
               <div style="font-weight:700;margin-bottom:10px;color:var(--cyan);">Safe Usage Reminders</div>
-              <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:0.87rem;display:flex;flex-direction:column;gap:8px;">
+              <ul
+                style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:0.87rem;display:flex;flex-direction:column;gap:8px;">
                 <li>Redact personal IDs and numbers before testing text.</li>
                 <li>Never enter an OTP or UPI PIN to claim a prize or refund.</li>
                 <li>A low demo score never guarantees real-world safety—always verify independently.</li>
@@ -1416,12 +1573,15 @@
           <div>
             <div class="brand" style="margin-bottom:10px;">
               <div class="brand-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
               </div>
               <div>NexShield<span class="brand-tag">Detect. Explain. Protect.</span></div>
             </div>
             <p style="color:var(--text-muted);font-size:0.85rem;max-width:290px;">
-              Standalone cybersecurity SaaS frontend preview designed for scam awareness, phishing inspection, and user/admin workflows.
+              Standalone cybersecurity SaaS frontend preview designed for scam awareness, phishing inspection, and
+              user/admin workflows.
             </p>
           </div>
           <div>
@@ -1467,7 +1627,9 @@
       <div style="text-align:center;margin-bottom:22px;">
         <div class="brand" style="justify-content:center;" onclick="navigate('landing')">
           <div class="brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
           </div>
           <div>NexShield<span class="brand-tag">Detect. Explain. Protect.</span></div>
         </div>
@@ -1479,7 +1641,8 @@
           <button class="auth-tab" onclick="navigate('auth-register')">Register</button>
         </div>
         <div class="demo-banner" style="margin-bottom:16px;">
-          <span><strong>Live Backend Auth:</strong> Sign in with your registered NexShield account (email or username).</span>
+          <span><strong>Live Backend Auth:</strong> Sign in with your registered NexShield account (email or
+            username).</span>
         </div>
         <form id="userLoginForm" onsubmit="handleUserLogin(event)" novalidate>
           <div class="field-group">
@@ -1489,12 +1652,17 @@
           <div class="field-group">
             <label class="field-label" for="loginPassword">
               <span>Password</span>
-              <a href="javascript:void(0)" onclick="navigate('auth-forgot')" style="color:var(--cyan);font-size:0.8rem;">Forgot password?</a>
+              <a href="javascript:void(0)" onclick="navigate('auth-forgot')"
+                style="color:var(--cyan);font-size:0.8rem;">Forgot password?</a>
             </label>
             <div class="password-wrap">
               <input id="loginPassword" class="input" type="password" placeholder="Enter your password" required />
-              <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)"
+                aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
               </button>
             </div>
           </div>
@@ -1502,11 +1670,15 @@
           <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to NexShield</button>
         </form>
         <div style="display:flex;gap:10px;margin-top:12px;">
-          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="enterGuestDemo('user-tools')">Quick Scan (Guest)</button>
-          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="navigate('landing')">Back to Home</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;"
+            onclick="enterGuestDemo('user-tools')">Quick Scan (Guest)</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="navigate('landing')">Back to
+            Home</button>
         </div>
-        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);text-align:center;font-size:0.82rem;color:var(--text-muted);">
-          Designated Administrator? <a href="javascript:void(0)" onclick="navigate('auth-admin')" style="color:var(--cyan);font-weight:600;">Admin Login Preview &rarr;</a>
+        <div
+          style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);text-align:center;font-size:0.82rem;color:var(--text-muted);">
+          Designated Administrator? <a href="javascript:void(0)" onclick="navigate('auth-admin')"
+            style="color:var(--cyan);font-weight:600;">Admin Login Preview &rarr;</a>
         </div>
       </div>
     </div>
@@ -1520,7 +1692,9 @@
       <div style="text-align:center;margin-bottom:22px;">
         <div class="brand" style="justify-content:center;" onclick="navigate('landing')">
           <div class="brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
           </div>
           <div>NexShield<span class="brand-tag">Detect. Explain. Protect.</span></div>
         </div>
@@ -1532,7 +1706,8 @@
           <button class="auth-tab active" onclick="navigate('auth-register')">Register</button>
         </div>
         <div class="demo-banner" style="margin-bottom:16px;">
-          <span><strong>Standard Registration:</strong> Public accounts always receive the standard <strong>USER</strong> role (enforced by backend).</span>
+          <span><strong>Standard Registration:</strong> Public accounts always receive the standard
+            <strong>USER</strong> role (enforced by backend).</span>
         </div>
         <form id="userRegisterForm" onsubmit="handleUserRegister(event)" novalidate>
           <div class="field-group">
@@ -1547,8 +1722,12 @@
             <label class="field-label" for="regPassword">Password (min 8 characters)</label>
             <div class="password-wrap">
               <input id="regPassword" class="input" type="password" placeholder="Create a strong password" required />
-              <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)"
+                aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
               </button>
             </div>
           </div>
@@ -1556,8 +1735,12 @@
             <label class="field-label" for="regConfirm">Confirm Password</label>
             <div class="password-wrap">
               <input id="regConfirm" class="input" type="password" placeholder="Re-enter password" required />
-              <button type="button" class="password-toggle" onclick="togglePassword('regConfirm', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <button type="button" class="password-toggle" onclick="togglePassword('regConfirm', this)"
+                aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
               </button>
             </div>
           </div>
@@ -1580,7 +1763,8 @@
         <span class="badge badge-demo" style="margin-bottom:10px;">Frontend Demo Interface</span>
         <h2 style="margin:0 0 8px;">Reset Password</h2>
         <p style="color:var(--text-secondary);font-size:0.9rem;margin:0 0 18px;">
-          Enter your email address to preview the password recovery flow. No real email is sent in this standalone frontend.
+          Enter your email address to preview the password recovery flow. No real email is sent in this standalone
+          frontend.
         </p>
         <form onsubmit="handleForgotPassword(event)" novalidate>
           <div class="field-group">
@@ -1610,7 +1794,8 @@
         </div>
         <h2 style="margin:0 0 8px;">Single Designated Admin Sign In</h2>
         <p style="color:var(--text-secondary);font-size:0.88rem;margin:0 0 16px;">
-          Only the backend-provisioned administrator account may access platform supervision. Role authorization is verified by the Flask backend.
+          Only the backend-provisioned administrator account may access platform supervision. Role authorization is
+          verified by the Flask backend.
         </p>
         <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" novalidate>
           <div class="field-group">
@@ -1621,17 +1806,23 @@
             <label class="field-label" for="adminPassword">Admin Password</label>
             <div class="password-wrap">
               <input id="adminPassword" class="input" type="password" placeholder="Enter admin password" required />
-              <button type="button" class="password-toggle" onclick="togglePassword('adminPassword', this)" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <button type="button" class="password-toggle" onclick="togglePassword('adminPassword', this)"
+                aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
               </button>
             </div>
           </div>
           <div id="adminLoginError" class="form-error"></div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Admin Dashboard</button>
         </form>
-        <div id="adminBootstrapWrap" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div id="adminBootstrapWrap" class="hidden"
+          style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
           <div class="demo-banner" style="margin-bottom:10px;">
-            <span><strong>First-Time Setup:</strong> No administrator account exists in the database yet. Initialize the single designated admin below.</span>
+            <span><strong>First-Time Setup:</strong> No administrator account exists in the database yet. Initialize the
+              single designated admin below.</span>
           </div>
           <form id="adminBootstrapForm" onsubmit="handleAdminBootstrap(event)" novalidate>
             <div class="field-group">
@@ -1651,8 +1842,10 @@
           </form>
         </div>
         <div style="display:flex;gap:10px;margin-top:12px;">
-          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="toggleAdminBootstrapPanel()">First-Time Setup</button>
-          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="navigate('auth-login')">User Sign In</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;"
+            onclick="toggleAdminBootstrapPanel()">First-Time Setup</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="navigate('auth-login')">User Sign
+            In</button>
         </div>
       </div>
     </div>
@@ -1666,7 +1859,9 @@
       <div>
         <div class="brand" onclick="setUserTab('user-overview')">
           <div class="brand-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#10C995" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
           </div>
           <div>NexShield<span class="brand-tag">User Workspace</span></div>
         </div>
@@ -1708,7 +1903,11 @@
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:12px;">
           <button class="sidebar-mobile-toggle" onclick="toggleWorkspaceSidebar('userSidebar')" aria-label="Menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </button>
           <div>
             <strong id="userPageTitle">Dashboard</strong>
@@ -1722,19 +1921,26 @@
       </header>
 
       <div class="workspace-content">
-        <div id="userBackendBanner" class="demo-banner" style="background:rgba(16,201,149,0.08);border-color:rgba(16,201,149,0.28);color:#A7F3D0;">
-          <span><strong>LIVE BACKEND CONNECTED:</strong> All analyses run on the NexShield Flask backend and persist to SQLite (or DynamoDB when configured). A LOW risk score does not guarantee content is completely safe.</span>
+        <div id="userBackendBanner" class="demo-banner"
+          style="background:rgba(16,201,149,0.08);border-color:rgba(16,201,149,0.28);color:#A7F3D0;">
+          <span><strong>LIVE BACKEND CONNECTED:</strong> All analyses run on the NexShield Flask backend and persist to
+            SQLite (or DynamoDB when configured). A LOW risk score does not guarantee content is completely safe.</span>
         </div>
 
         <!-- User Subview: Dashboard Overview -->
         <section id="utab-user-overview" class="user-subview">
-          <div class="card" style="margin-bottom:22px;background:linear-gradient(135deg,rgba(16,201,149,0.12),rgba(11,20,37,0.92));border-color:var(--border-strong);">
-            <h2 style="margin:0 0 6px;">Welcome back, <span id="welcomeUserName" class="gradient-text">Demo User</span></h2>
-            <p style="margin:0 0 16px;color:var(--text-secondary);">Run structured demo checks across messages, URLs, emails, job offers, student schemes, and domains.</p>
+          <div class="card"
+            style="margin-bottom:22px;background:linear-gradient(135deg,rgba(16,201,149,0.12),rgba(11,20,37,0.92));border-color:var(--border-strong);">
+            <h2 style="margin:0 0 6px;">Welcome back, <span id="welcomeUserName" class="gradient-text">Demo User</span>
+            </h2>
+            <p style="margin:0 0 16px;color:var(--text-secondary);">Run structured demo checks across messages, URLs,
+              emails, job offers, student schemes, and domains.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <button class="btn btn-primary btn-sm" onclick="openToolById('scam-detection')">Scan a Message</button>
-              <button class="btn btn-secondary btn-sm" onclick="openToolById('phishing-detection')">Inspect a URL</button>
-              <button class="btn btn-secondary btn-sm" onclick="setUserTab('user-assistant')">Open Cyber Assistant</button>
+              <button class="btn btn-secondary btn-sm" onclick="openToolById('phishing-detection')">Inspect a
+                URL</button>
+              <button class="btn btn-secondary btn-sm" onclick="setUserTab('user-assistant')">Open Cyber
+                Assistant</button>
             </div>
           </div>
 
@@ -1767,7 +1973,8 @@
                 <h3 style="margin:0;">Quick Access Security Tools</h3>
                 <button class="btn btn-ghost btn-sm" onclick="setUserTab('user-tools')">View All &rarr;</button>
               </div>
-              <div id="userQuickTools" class="tools-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));"></div>
+              <div id="userQuickTools" class="tools-grid"
+                style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));"></div>
             </div>
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -1784,21 +1991,29 @@
           <div id="toolsCatalogView">
             <div class="filter-bar">
               <div class="pill-tabs" id="toolCategoryTabs">
-                <button class="pill-tab active" data-cat="all" onclick="filterToolsCategory('all', this)">All Tools (34)</button>
-                <button class="pill-tab" data-cat="scam" onclick="filterToolsCategory('scam', this)">Scam &amp; Communication (15)</button>
-                <button class="pill-tab" data-cat="edu" onclick="filterToolsCategory('edu', this)">Education &amp; Employment (10)</button>
-                <button class="pill-tab" data-cat="web" onclick="filterToolsCategory('web', this)">Website &amp; Domain (5)</button>
-                <button class="pill-tab" data-cat="other" onclick="filterToolsCategory('other', this)">Additional Tools (4)</button>
+                <button class="pill-tab active" data-cat="all" onclick="filterToolsCategory('all', this)">All Tools
+                  (34)</button>
+                <button class="pill-tab" data-cat="scam" onclick="filterToolsCategory('scam', this)">Scam &amp;
+                  Communication (15)</button>
+                <button class="pill-tab" data-cat="edu" onclick="filterToolsCategory('edu', this)">Education &amp;
+                  Employment (10)</button>
+                <button class="pill-tab" data-cat="web" onclick="filterToolsCategory('web', this)">Website &amp; Domain
+                  (5)</button>
+                <button class="pill-tab" data-cat="other" onclick="filterToolsCategory('other', this)">Additional Tools
+                  (4)</button>
               </div>
-              <input id="toolSearchInput" class="input" style="max-width:270px;" type="search" placeholder="Search tools (e.g. UPI, OTP, URL)..." oninput="renderToolCatalog()" />
+              <input id="toolSearchInput" class="input" style="max-width:270px;" type="search"
+                placeholder="Search tools (e.g. UPI, OTP, URL)..." oninput="renderToolCatalog()" />
             </div>
             <div id="toolsCatalogGrid" class="tools-grid"></div>
           </div>
 
           <!-- Active Single Tool Workbench -->
           <div id="toolWorkbenchView" class="hidden">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
-              <button class="btn btn-secondary btn-sm" onclick="backToToolCatalog()">&larr; Back to Tools Catalogue</button>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+              <button class="btn btn-secondary btn-sm" onclick="backToToolCatalog()">&larr; Back to Tools
+                Catalogue</button>
               <span id="activeToolCategoryBadge" class="badge badge-emerald">Category</span>
             </div>
 
@@ -1811,7 +2026,8 @@
                   <div id="activeToolError" class="form-error"></div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;">
                     <button id="activeToolSubmitBtn" type="submit" class="btn btn-primary">Run Analysis</button>
-                    <button type="button" class="btn btn-secondary" onclick="loadToolSample()">Load Sample Input</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadToolSample()">Load Sample
+                      Input</button>
                     <button type="button" class="btn btn-ghost" onclick="resetActiveTool()">Clear</button>
                   </div>
                 </form>
@@ -1836,7 +2052,8 @@
         <!-- User Subview: Analysis History -->
         <section id="utab-user-history" class="user-subview hidden">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <div>
                 <h2 style="margin:0 0 4px;">Analysis History</h2>
                 <span class="badge badge-emerald">Persisted Backend History</span>
@@ -1844,7 +2061,8 @@
               <button class="btn btn-secondary btn-sm" onclick="refreshHistoryFromBackend()">Refresh History</button>
             </div>
             <div class="filter-bar">
-              <input id="historySearch" class="input" style="max-width:250px;" type="search" placeholder="Search history..." oninput="renderHistoryTable()" />
+              <input id="historySearch" class="input" style="max-width:250px;" type="search"
+                placeholder="Search history..." oninput="renderHistoryTable()" />
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <select id="historyToolFilter" class="input" style="width:auto;" onchange="renderHistoryTable()">
                   <option value="all">All Tools</option>
@@ -1864,7 +2082,8 @@
         <!-- User Subview: My Activity -->
         <section id="utab-user-activity" class="user-subview hidden">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <div>
                 <h2 style="margin:0 0 4px;">My Activity</h2>
                 <span class="badge badge-emerald">Live Account Activity Log</span>
@@ -1878,19 +2097,26 @@
         <!-- User Subview: Cyber Assistant -->
         <section id="utab-user-assistant" class="user-subview hidden">
           <div class="card chat-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:10px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:10px;">
               <div>
                 <h2 style="margin:0;font-size:1.2rem;">NexShield Cyber Safety Assistant</h2>
-                <div style="font-size:0.82rem;color:var(--text-secondary);">Ask about phishing, OTP safety, UPI fraud, fake jobs, or password protection.</div>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Ask about phishing, OTP safety, UPI fraud,
+                  fake jobs, or password protection.</div>
               </div>
               <span class="badge badge-emerald">LIVE ASSISTANT</span>
             </div>
             <div id="chatMessages" class="chat-messages"></div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
-              <button class="pill-tab" onclick="askPresetAssistant('How do I spot a phishing link?')">Phishing links?</button>
-              <button class="pill-tab" onclick="askPresetAssistant('Someone asked my OTP for a refund. Is it safe?')">OTP for refund?</button>
-              <button class="pill-tab" onclick="askPresetAssistant('How to verify a job or internship offer?')">Verify job offer?</button>
-              <button class="pill-tab" onclick="askPresetAssistant('What if a scan shows low risk? Is it definitely safe?')">Guaranteed safe?</button>
+              <button class="pill-tab" onclick="askPresetAssistant('How do I spot a phishing link?')">Phishing
+                links?</button>
+              <button class="pill-tab"
+                onclick="askPresetAssistant('Someone asked my OTP for a refund. Is it safe?')">OTP for refund?</button>
+              <button class="pill-tab" onclick="askPresetAssistant('How to verify a job or internship offer?')">Verify
+                job offer?</button>
+              <button class="pill-tab"
+                onclick="askPresetAssistant('What if a scan shows low risk? Is it definitely safe?')">Guaranteed
+                safe?</button>
             </div>
             <form onsubmit="sendAssistantMessage(event)" style="display:flex;gap:10px;">
               <input id="chatInput" class="input" type="text" placeholder="Ask a cybersecurity question..." required />
@@ -1917,7 +2143,8 @@
               </div>
               <div class="field-group">
                 <label class="field-label">Assigned Role</label>
-                <input class="input" type="text" value="USER (Read-Only — Public accounts cannot self-promote)" disabled />
+                <input class="input" type="text" value="USER (Read-Only — Public accounts cannot self-promote)"
+                  disabled />
               </div>
               <div class="field-group">
                 <label class="field-label" for="setTheme">Theme Accent Preview</label>
@@ -1926,7 +2153,8 @@
                   <option value="teal">Deep Turquoise Contrast</option>
                 </select>
               </div>
-              <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
+              <label
+                style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
                 <input id="setNotif" type="checkbox" checked /> Enable in-browser demo toast notifications
               </label>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -1937,10 +2165,12 @@
             <div class="card">
               <h3 style="margin-top:0;">Account &amp; Role Separation</h3>
               <p style="color:var(--text-secondary);font-size:0.9rem;">
-                In this frontend preview, settings apply only to the current browser session and are not saved to any backend database.
+                In this frontend preview, settings apply only to the current browser session and are not saved to any
+                backend database.
               </p>
               <p style="color:var(--text-muted);font-size:0.86rem;">
-                Role enforcement: Standard accounts always remain <strong>USER</strong>. Only one designated administrator exists platform-wide and is provisioned via an authorized backend process when integrated.
+                Role enforcement: Standard accounts always remain <strong>USER</strong>. Only one designated
+                administrator exists platform-wide and is provisioned via an authorized backend process when integrated.
               </p>
             </div>
           </div>
@@ -1957,7 +2187,10 @@
       <div>
         <div class="brand" onclick="setAdminTab('admin-overview')">
           <div class="brand-icon" style="border-color:rgba(69,230,208,0.55);">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#45E6D0" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#45E6D0" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
           </div>
           <div>NexShield<span class="brand-tag" style="color:var(--cyan);">Admin Supervision</span></div>
         </div>
@@ -2001,8 +2234,13 @@
     <div class="workspace-main">
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:12px;">
-          <button class="sidebar-mobile-toggle" onclick="toggleWorkspaceSidebar('adminSidebar')" aria-label="Admin Menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <button class="sidebar-mobile-toggle" onclick="toggleWorkspaceSidebar('adminSidebar')"
+            aria-label="Admin Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </button>
           <div>
             <strong id="adminPageTitle">Admin Overview</strong>
@@ -2016,31 +2254,39 @@
       </header>
 
       <div class="workspace-content">
-        <div class="demo-banner" style="background:rgba(16,201,149,0.08);border-color:rgba(16,201,149,0.28);color:#A7F3D0;">
-          <span><strong>ADMIN SUPERVISION DASHBOARD:</strong> Metrics, users, activity logs, charts, and report summaries are loaded live from the NexShield backend API (<code>/api/admin/dashboard</code> &amp; <code>/api/history</code>).</span>
+        <div class="demo-banner"
+          style="background:rgba(16,201,149,0.08);border-color:rgba(16,201,149,0.28);color:#A7F3D0;">
+          <span><strong>ADMIN SUPERVISION DASHBOARD:</strong> Metrics, users, activity logs, charts, and report
+            summaries are loaded live from the NexShield backend API (<code>/api/admin/dashboard</code> &amp;
+            <code>/api/history</code>).</span>
         </div>
 
         <!-- Admin A: Overview -->
         <section id="atab-admin-overview" class="admin-subview">
           <div class="kpi-grid">
             <div class="card">
-              <div style="font-size:0.78rem;color:var(--text-muted);">REGISTERED USERS <span class="badge badge-emerald">LIVE</span></div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">REGISTERED USERS <span
+                  class="badge badge-emerald">LIVE</span></div>
               <div id="admKpiUsers" class="stat-value gradient-text">0</div>
             </div>
             <div class="card">
-              <div style="font-size:0.78rem;color:var(--text-muted);">TOTAL ANALYSES <span class="badge badge-emerald">LIVE</span></div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">TOTAL ANALYSES <span
+                  class="badge badge-emerald">LIVE</span></div>
               <div id="admKpiTotal" class="stat-value">0</div>
             </div>
             <div class="card">
-              <div style="font-size:0.78rem;color:var(--text-muted);">HIGH-RISK DETECTIONS <span class="badge badge-high">LIVE</span></div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">HIGH-RISK DETECTIONS <span
+                  class="badge badge-high">LIVE</span></div>
               <div id="admKpiHigh" class="stat-value" style="color:#FCA5A5;">0</div>
             </div>
             <div class="card">
-              <div style="font-size:0.78rem;color:var(--text-muted);">MEDIUM-RISK DETECTIONS <span class="badge badge-medium">LIVE</span></div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">MEDIUM-RISK DETECTIONS <span
+                  class="badge badge-medium">LIVE</span></div>
               <div id="admKpiMed" class="stat-value" style="color:#FCD34D;">0</div>
             </div>
             <div class="card">
-              <div style="font-size:0.78rem;color:var(--text-muted);">LOW-RISK DETECTIONS <span class="badge badge-low">LIVE</span></div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">LOW-RISK DETECTIONS <span
+                  class="badge badge-low">LIVE</span></div>
               <div id="admKpiLow" class="stat-value" style="color:#6EE7B7;">0</div>
             </div>
           </div>
@@ -2056,11 +2302,15 @@
             <div class="card">
               <h3 style="margin-top:0;">Platform Architecture &amp; Governance</h3>
               <p style="color:var(--text-secondary);font-size:0.89rem;">
-                NexShield enforces a single designated Administrator policy. Public registrations always receive the <strong>USER</strong> role and never see Admin navigation.
+                NexShield enforces a single designated Administrator policy. Public registrations always receive the
+                <strong>USER</strong> role and never see Admin navigation.
               </p>
-              <div style="padding:12px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);">
-                <strong style="color:var(--cyan);display:block;margin-bottom:6px;">Future Backend &amp; AWS Responsibility</strong>
-                Backend services (DynamoDB, S3, CloudWatch, Secrets Manager, Lambda, API Gateway, Textract) are planned on the separate Flask backend—none are active or connected from this standalone frontend.
+              <div
+                style="padding:12px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);">
+                <strong style="color:var(--cyan);display:block;margin-bottom:6px;">Future Backend &amp; AWS
+                  Responsibility</strong>
+                Backend services (DynamoDB, S3, CloudWatch, Secrets Manager, Lambda, API Gateway, Textract) are planned
+                on the separate Flask backend—none are active or connected from this standalone frontend.
               </div>
             </div>
           </div>
@@ -2069,13 +2319,15 @@
         <!-- Admin B: User Management -->
         <section id="atab-admin-users" class="admin-subview hidden">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <div>
                 <h2 style="margin:0 0 4px;">User Management</h2>
                 <span class="badge badge-demo">DEMO DATA &bull; Role Editing Disabled in Frontend</span>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <input id="adminUserSearch" class="input" style="max-width:230px;" type="search" placeholder="Search name or email..." oninput="renderAdminUsers()" />
+                <input id="adminUserSearch" class="input" style="max-width:230px;" type="search"
+                  placeholder="Search name or email..." oninput="renderAdminUsers()" />
                 <select id="adminUserFilter" class="input" style="width:auto;" onchange="renderAdminUsers()">
                   <option value="all">All Statuses</option>
                   <option value="Active">Active</option>
@@ -2086,7 +2338,14 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th>Actions</th></tr>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                  </tr>
                 </thead>
                 <tbody id="adminUsersTableBody"></tbody>
               </table>
@@ -2097,13 +2356,15 @@
         <!-- Admin C: User Activity Monitoring -->
         <section id="atab-admin-activity" class="admin-subview hidden">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <div>
                 <h2 style="margin:0 0 4px;">User Activity Monitoring</h2>
                 <span class="badge badge-demo">DEMO DATA &bull; Login &amp; Analysis Examples</span>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <input id="adminActSearch" class="input" style="max-width:230px;" type="search" placeholder="Search user or event..." oninput="renderAdminActivity()" />
+                <input id="adminActSearch" class="input" style="max-width:230px;" type="search"
+                  placeholder="Search user or event..." oninput="renderAdminActivity()" />
                 <select id="adminActFilter" class="input" style="width:auto;" onchange="renderAdminActivity()">
                   <option value="all">All Activity Types</option>
                   <option value="LOGIN">Login Events</option>
@@ -2114,7 +2375,13 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Timestamp</th><th>User</th><th>Event</th><th>Tool / Context</th><th>Risk</th></tr>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>User</th>
+                    <th>Event</th>
+                    <th>Tool / Context</th>
+                    <th>Risk</th>
+                  </tr>
                 </thead>
                 <tbody id="adminActivityTableBody"></tbody>
               </table>
@@ -2163,7 +2430,8 @@
         <!-- Admin E: Security Reports -->
         <section id="atab-admin-reports" class="admin-subview hidden">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <div>
                 <h2 style="margin:0 0 4px;">Security Reports</h2>
                 <span class="badge badge-demo">Sample Report Preview (DEMO DATA)</span>
@@ -2172,7 +2440,14 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Report ID</th><th>Title</th><th>Type</th><th>Created Date</th><th>Risk Category</th><th>Action</th></tr>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Created Date</th>
+                    <th>Risk Category</th>
+                    <th>Action</th>
+                  </tr>
                 </thead>
                 <tbody id="adminReportsTableBody"></tbody>
               </table>
@@ -2194,21 +2469,28 @@
               </div>
               <div class="field-group">
                 <label class="field-label">Public Registration Role Policy</label>
-                <input class="input" type="text" value="Strict USER Role Only (Single Designated Admin Locked)" disabled />
+                <input class="input" type="text" value="Strict USER Role Only (Single Designated Admin Locked)"
+                  disabled />
               </div>
-              <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:10px;cursor:pointer;">
+              <label
+                style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:10px;cursor:pointer;">
                 <input type="checkbox" checked /> Highlight HIGH risk demo notifications in supervision feed
               </label>
-              <label style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
+              <label
+                style="display:flex;align-items:center;gap:10px;font-size:0.9rem;margin-bottom:16px;cursor:pointer;">
                 <input type="checkbox" checked /> Show non-guarantee safety warnings on all results
               </label>
-              <button class="btn btn-primary" onclick="showToast('Preview settings updated in browser only (not saved to a backend).')">Apply Preview Settings</button>
+              <button class="btn btn-primary"
+                onclick="showToast('Preview settings updated in browser only (not saved to a backend).')">Apply Preview
+                Settings</button>
             </div>
 
             <div class="card">
               <h3 style="margin-top:0;">Planned Backend &amp; AWS Services (Inactive Here)</h3>
-              <p style="font-size:0.86rem;color:var(--text-secondary);">The standalone frontend does not connect to AWS. These services belong exclusively to the separate backend project:</p>
-              <ul style="margin:0;padding-left:18px;color:var(--text-muted);font-size:0.85rem;display:flex;flex-direction:column;gap:7px;">
+              <p style="font-size:0.86rem;color:var(--text-secondary);">The standalone frontend does not connect to AWS.
+                These services belong exclusively to the separate backend project:</p>
+              <ul
+                style="margin:0;padding-left:18px;color:var(--text-muted);font-size:0.85rem;display:flex;flex-direction:column;gap:7px;">
                 <li>Amazon DynamoDB — Planned backend history storage (Not connected)</li>
                 <li>Amazon S3 — Planned private report storage (Not connected)</li>
                 <li>Amazon CloudWatch — Planned backend logging (Not connected)</li>
@@ -2237,7 +2519,8 @@
             </div>
             <div class="field-group">
               <label class="field-label">Provisioning Note</label>
-              <input class="input" type="text" value="Assigned via authorized backend process (not public signup)" disabled />
+              <input class="input" type="text" value="Assigned via authorized backend process (not public signup)"
+                disabled />
             </div>
             <button class="btn btn-danger" onclick="logoutAdmin()">Logout from Admin Preview</button>
           </div>
@@ -2708,7 +2991,7 @@
           const u = data.user || {};
           if (String(u.role || "").toLowerCase() !== "admin") {
             setAuthToken("");
-            await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+            await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => { });
             err.textContent = "Access denied: this account does not have Administrator privileges.";
             showToast("Administrator privileges required.", "error");
             return;
@@ -3507,8 +3790,8 @@
               </thead>
               <tbody>
                 ${filtered.map(h => {
-                  const lvl = normalizeRiskLevel(h.risk_level);
-                  return `
+          const lvl = normalizeRiskLevel(h.risk_level);
+          return `
                     <tr>
                       <td class="mono">#${escapeHtml(h.id)}</td>
                       <td><strong>${escapeHtml(h.category)}</strong></td>
@@ -3517,7 +3800,7 @@
                       <td style="color:var(--text-muted);">${escapeHtml(formatTimestamp(h.created_at))}</td>
                     </tr>
                   `;
-                }).join("")}
+        }).join("")}
               </tbody>
             </table>
           </div>
@@ -3576,7 +3859,7 @@
 
       window.askPresetAssistant = function (text) {
         document.getElementById("chatInput").value = text;
-        sendAssistantMessage({ preventDefault: () => {} });
+        sendAssistantMessage({ preventDefault: () => { } });
       };
 
       window.sendAssistantMessage = async function (e) {
@@ -3881,14 +4164,14 @@
           <svg viewBox="0 0 360 190" width="100%" height="205">
             <line x1="20" y1="150" x2="340" y2="150" stroke="rgba(148,163,184,0.2)"/>
             ${catTotals.map((item, idx) => {
-              const h = (item.val / maxCat) * 100;
-              const x = 44 + idx * 78;
-              return `
+          const h = (item.val / maxCat) * 100;
+          const x = 44 + idx * 78;
+          return `
                 <rect x="${x}" y="${150 - h}" width="42" height="${h}" rx="6" fill="${item.color}" opacity="0.88"/>
                 <text x="${x + 21}" y="${142 - h}" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">${item.val}</text>
                 <text x="${x + 21}" y="170" text-anchor="middle" fill="#94A3B8" font-size="11">${item.name}</text>
               `;
-            }).join("")}
+        }).join("")}
           </svg>
         `;
       }
@@ -3953,4 +4236,5 @@
     })();
   </script>
 </body>
+
 </html>
